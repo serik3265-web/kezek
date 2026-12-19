@@ -1584,7 +1584,7 @@
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.onclick = () => { state.lang = btn.dataset.lang; render(); });
-    document.getElementById('openAdminBtn').onclick = () => { state.adminOpen = true; state.modalOpen = false; if (state.adminPin) loadAdminRows(); else renderModal(); };
+    document.getElementById('openAdminBtn').onclick = () => { window.location.href = 'admin.html'; };
     document.getElementById('mobileBookBtn').onclick = () => openBooking(null, 'ANY');
 
     function getTodayStr() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }

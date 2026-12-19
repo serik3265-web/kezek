@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Aru Beauty — Кабинет администратора</title>
+  <style>
+    :root {
+      --bg: #F6F3F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFEA;
+      --text: #231D1E;
+      --muted: #726864;
+      --line: #E6DFD9;
+      --primary: #A65D6D;
+      --primary-hover: #8E4B5A;
+      --primary-soft: rgba(166, 93, 109, 0.10);
+      --primary-ring: rgba(166, 93, 109, 0.24);
+      --success: #2A7B56;
+      --success-soft: rgba(42, 123, 86, 0.11);
+      --warning: #B7791F;
+      --warning-soft: rgba(183, 121, 31, 0.13);
+      --danger: #C0392B;
+      --danger-soft: rgba(192, 57, 43, 0.10);
+      --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 20px;
+      --shadow: 0 12px 36px rgba(35, 29, 30, 0.06);
+      --shadow-sm: 0 2px 12px rgba(35, 29, 30, 0.04);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Экран входа */
+    .login-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #A65D6D, #7D4452);
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .login-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .login-sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pass-wrap {
+      position: relative;
+    }
+    .input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--primary-ring);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .btn-ok {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-wa {
+      background: #1FA855;
+      color: #fff;
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { color: var(--primary); }
+
+    /* Панель администратора */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .tb-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .tb-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .kpi.accent .kpi-val { color: var(--primary); }
+    .kpi-lbl {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .f-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .f-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-inp {
+      width: 260px;
+      height: 40px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-inp:focus { border-color: var(--primary); }
+
+    .day-heading {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 8px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-count {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 115px 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .booking-card.status-new {
+      border-color: var(--primary);
+      background: linear-gradient(0deg, var(--primary-soft), var(--primary-soft)), var(--surface);
+    }
+    .booking-card.status-cancelled { opacity: 0.58; }
+
+    .b-time {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .b-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .b-service {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .b-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .b-meta b { color: var(--text); }
+    .b-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .b-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pill.new { background: var(--warning-soft); color: var(--warning); }
+    .pill.confirmed { background: var(--success-soft); color: var(--success); }
+    .pill.cancelled { background: var(--danger-soft); color: var(--danger); }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-inp { width: 100%; }
+      .booking-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .b-right {
+        align-items: flex-start;
+      }
+      .b-actions {
+        justify-content: flex-start;
+      }
+      .tb-right { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://dgfqcrccupvjadugsrbx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_9qcqdpFb3_CQYHh4wqlcag_9aCej_f0';
+    const urlParams = new URLSearchParams(window.location.search);
+    const SALON_SLUG = urlParams.get('b') || 'aru-beauty';
+
+    const I18N = {
+      ru: {
+        panel: 'Кабинет администратора',
+        loginTitle: 'Вход для владельца',
+        loginSub: 'Введите логин и пароль, чтобы управлять записями.',
+        loginLbl: 'Логин',
+        passLbl: 'Пароль',
+        show: 'Показать',
+        hide: 'Скрыть',
+        signIn: 'Войти в кабинет',
+        signingIn: 'Проверяем...',
+        wrongCreds: 'Неверный логин или пароль.',
+        netErr: 'Ошибка соединения. Попробуйте ещё раз.',
+        toSite: 'Открыть сайт салона',
+        refresh: 'Обновить',
+        logout: 'Выйти',
+        kpiToday: 'Записей сегодня',
+        kpiNew: 'Ожидают подтверждения',
+        kpiConfirmed: 'Подтверждено',
+        kpiRevenue: 'Подтв. выручка',
+        fAll: 'Все',
+        fNew: 'Новые',
+        fConfirmed: 'Подтверждённые',
+        fCancelled: 'Отменённые',
+        searchPh: 'Поиск по имени или телефону...',
+        stNew: 'Новая',
+        stConfirmed: 'Подтверждена',
+        stCancelled: 'Отменена',
+        btnConfirm: 'Подтвердить',
+        btnCancel: 'Отменить',
+        btnCall: 'Позвонить',
+        btnWa: 'WhatsApp',
+        confirmCancelMsg: 'Отменить эту запись? Слот снова станет свободным.',
+        empty: 'Подходящих записей пока нет.',
+        today: 'Сегодня',
+        tomorrow: 'Завтра',
+        waReminder: function (r, bizName) {
+          return 'Здравствуйте, ' + r.client_name + '! Напоминаем о записи в ' + bizName +
+            ' на «' + r.service_name + '» ' + fmtDate(r.booking_date) + ' в ' + r.start_time + '.';
+        }
+      },
+      kz: {
+        panel: 'Әкімші кабинеті',
+        loginTitle: 'Иесіне кіру',
+        loginSub: 'Жазбаларды басқару үшін логин мен құпия сөзді енгізіңіз.',
+        loginLbl: 'Логин',
+        passLbl: 'Құпия сөз',
+        show: 'Көрсету',
+        hide: 'Жасыру',
+        signIn: 'Кабинетке кіру',
+        signingIn: 'Тексерілуде...',
+        wrongCreds: 'Логин немесе құпия сөз қате.',
+        netErr: 'Байланыс қатесі. Қайталап көріңіз.',
+        toSite: 'Салон сайтын ашу',
+        refresh: 'Жаңарту',
+        logout: 'Шығу',
+        kpiToday: 'Бүгінгі жазба',
+        kpiNew: 'Жаңа жазба',
+        kpiConfirmed: 'Расталды',
+        kpiRevenue: 'Расталған түсім',
+        fAll: 'Барлығы',
+        fNew: 'Жаңа',
+        fConfirmed: 'Расталған',
+        fCancelled: 'Болдырылмаған',
+        searchPh: 'Есімі немесе телефон...',
+        stNew: 'Жаңа',
+        stConfirmed: 'Расталды',
+        stCancelled: 'Болдырылмады',
+        btnConfirm: 'Растау',
+        btnCancel: 'Болдырмау',
+        btnCall: 'Қоңырау',
+        btnWa: 'WhatsApp',
+        confirmCancelMsg: 'Бұл жазбаны болдырмау керек пе? Уақыт қайта босайды.',
+        empty: 'Жазбалар табылмады.',
+        today: 'Бүгін',
+        tomorrow: 'Ертең',
+        waReminder: function (r, bizName) {
+          return 'Сәлеметсіз бе, ' + r.client_name + '! ' + bizName + ' салонындағы «' + r.service_name +
+            '» жазбаңызды еске саламыз: ' + fmtDate(r.booking_date) + ' сағат ' + r.start_time + '.';
+        }
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      login: sessionStorage.getItem('kezek_adm_login') || '',
+      password: sessionStorage.getItem('kezek_adm_pass') || '',
+      showPass: false,
+      authOk: false,
+      loading: false,
+      error: '',
+      bizName: 'Aru Beauty',
+      rows: [],
+      filter: 'all',
+      search: ''
+    };
+
+    function t() { return I18N[state.lang]; }
+
+    async function sbRpc(fn, body) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error('API error');
+      return data;
+    }
+
+    async function fetchBookings() {
+      state.loading = true;
+      state.error = '';
+      render();
+      try {
+        const res = await sbRpc('admin_get_bookings_auth', {
+          p_slug: SALON_SLUG,
+          p_login: state.login,
+          p_password: state.password
+        });
+        state.loading = false;
+        if (!res || !res.ok) {
+          state.authOk = false;
+          state.error = t().wrongCreds;
+          sessionStorage.removeItem('kezek_adm_login');
+          sessionStorage.removeItem('kezek_adm_pass');
+          render();
+          return;
+        }
+        state.authOk = true;
+        state.bizName = res.business_name || 'Aru Beauty';
+        state.rows = res.bookings || [];
+        sessionStorage.setItem('kezek_adm_login', state.login);
+        sessionStorage.setItem('kezek_adm_pass', state.password);
+        document.title = state.bizName + ' — ' + t().panel;
+        render();
+      } catch (e) {
+        state.loading = false;
+        state.error = t().netErr;
+        render();
+      }
+    }
+
+    async function setStatus(id, status) {
+      if (status === 'cancelled' && !window.confirm(t().confirmCancelMsg)) return;
+      try {
+        const res = await sbRpc('admin_set_status_auth', {
+          p_slug: SALON_SLUG,
+          p_login: state.login,
+          p_password: state.password,
+          p_booking_id: id,
+          p_status: status
+        });
+        if (res && res.ok) fetchBookings();
+      } catch (e) {
+        state.error = t().netErr;
+        render();
+      }
+    }
+
+    function render() {
+      if (!state.authOk) {
+        renderLogin();
+      } else {
+        renderDashboard();
+      }
+    }
+
+    function renderLogin() {
+      const txt = t();
+      document.getElementById('root').innerHTML = `
+        <div class="login-wrap">
+          <div class="login-card">
+            <div class="login-brand">
+              <div class="login-logo">
+                <div class="logo-circle">AB</div>
+                <div>
+                  <div style="font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.1">Aru Beauty</div>
+                  <div style="font-size:12px;color:var(--muted)">${esc(txt.panel)}</div>
+                </div>
+              </div>
+              ${langHtml()}
+            </div>
+            <h1 class="login-title">${esc(txt.loginTitle)}</h1>
+            <p class="login-sub">${esc(txt.loginSub)}</p>
+            <form id="loginForm">
+              <div class="field">
+                <label for="inpLogin">${esc(txt.loginLbl)}</label>
+                <input class="input" id="inpLogin" type="text" autocomplete="username" value="${esc(state.login)}" placeholder="admin" required>
+              </div>
+              <div class="field">
+                <label for="inpPass">${esc(txt.passLbl)}</label>
+                <div class="pass-wrap">
+                  <input class="input" id="inpPass" type="${state.showPass ? 'text' : 'password'}" autocomplete="current-password" value="${esc(state.password)}" placeholder="••••••••" required style="padding-right:82px">
+                  <button type="button" class="pass-toggle" id="togglePassBtn">${esc(state.showPass ? txt.hide : txt.show)}</button>
+                </div>
+              </div>
+              ${state.error ? `<div class="err">${esc(state.error)}</div>` : ''}
+              <button class="btn btn-primary" type="submit" ${state.loading ? 'disabled' : ''}>${esc(state.loading ? txt.signingIn : txt.signIn)}</button>
+            </form>
+            <a class="back-link" href="./">← ${esc(txt.toSite)}</a>
+          </div>
+        </div>
+      `;
+      bindLang();
+      document.getElementById('inpLogin').oninput = e => state.login = e.target.value;
+      document.getElementById('inpPass').oninput = e => state.password = e.target.value;
+      document.getElementById('togglePassBtn').onclick = () => {
+        state.showPass = !state.showPass;
+        renderLogin();
+      };
+      document.getElementById('loginForm').onsubmit = e => {
+        e.preventDefault();
+        state.login = document.getElementById('inpLogin').value.trim();
+        state.password = document.getElementById('inpPass').value;
+        fetchBookings();
+      };
+    }
+
+    function renderDashboard() {
+      const txt = t();
+      const todayStr = getTodayStr();
+      const rows = state.rows;
+      const todayCount = rows.filter(r => r.booking_date === todayStr && r.status !== 'cancelled').length;
+      const newCount = rows.filter(r => r.status === 'new').length;
+      const confCount = rows.filter(r => r.status === 'confirmed').length;
+      const revenue = rows.filter(r => r.status === 'confirmed').reduce((s, r) => s + (Number(r.price) || 0), 0);
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = rows.filter(r => {
+        if (state.filter !== 'all' && r.status !== state.filter) return false;
+        if (q && !(String(r.client_name) + ' ' + String(r.client_phone) + ' ' + String(r.service_name)).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const byDay = {};
+      filtered.forEach(r => {
+        if (!byDay[r.booking_date]) byDay[r.booking_date] = [];
+        byDay[r.booking_date].push(r);
+      });
+
+      let listHtml = '';
+      const dates = Object.keys(byDay).sort();
+      if (!dates.length) {
+        listHtml = `<div class="empty-box">${esc(txt.empty)}</div>`;
+      } else {
+        dates.forEach(d => {
+          const items = byDay[d];
+          listHtml += `<div class="day-heading">${esc(dayHeading(d, todayStr))}<span class="day-count">${items.length}</span></div>`;
+          items.forEach(r => {
+            const stLabel = r.status === 'new' ? txt.stNew : (r.status === 'confirmed' ? txt.stConfirmed : txt.stCancelled);
+            const digits = String(r.client_phone || '').replace(/\D/g, '');
+            const waHref = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(txt.waReminder(r, state.bizName));
+            listHtml += `
+              <div class="booking-card status-${r.status}">
+                <div>
+                  <div class="b-time">${esc(r.start_time)}–${esc(r.end_time)}</div>
+                  <div class="b-date">${esc(fmtDate(r.booking_date))}</div>
+                </div>
+                <div>
+                  <div class="b-service">${esc(r.service_name)} · ${fmtPrice(r.price)}</div>
+                  <div class="b-meta"><b>${esc(r.client_name)}</b> · ${esc(r.client_phone)} · ${esc(r.specialist_name)}</div>
+                  ${r.comment ? `<div class="b-meta" style="margin-top:3px">“${esc(r.comment)}”</div>` : ''}
+                </div>
+                <div class="b-right">
+                  <span class="pill ${r.status}">${esc(stLabel)}</span>
+                  <div class="b-actions">
+                    ${r.status === 'new' ? `<button class="btn btn-ok btn-sm" data-act="confirmed" data-id="${r.id}">${esc(txt.btnConfirm)}</button>` : ''}
+                    ${r.status !== 'cancelled' ? `<button class="btn btn-danger btn-sm" data-act="cancelled" data-id="${r.id}">${esc(txt.btnCancel)}</button>` : ''}
+                    <a class="btn btn-soft btn-sm" href="tel:${esc(r.client_phone)}">${esc(txt.btnCall)}</a>
+                    <a class="btn btn-wa btn-sm" href="${esc(waHref)}" target="_blank" rel="noopener">${esc(txt.btnWa)}</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        });
+      }
+
+      document.getElementById('root').innerHTML = `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="tb-left">
+              <div class="logo-circle" style="width:38px;height:38px;font-size:15px">${esc(initials(state.bizName))}</div>
+              <div>
+                <div class="tb-title">${esc(state.bizName)}</div>
+                <div class="tb-sub">${esc(txt.panel)}</div>
+              </div>
+            </div>
+            <div class="tb-right">
+              ${langHtml()}
+              <a class="btn btn-soft btn-sm" href="./" target="_blank">${esc(txt.toSite)}</a>
+              <button class="btn btn-soft btn-sm" id="refBtn">${esc(txt.refresh)}</button>
+              <button class="btn btn-danger btn-sm" id="outBtn">${esc(txt.logout)}</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="main">
+          ${state.error ? `<div class="err">${esc(state.error)}</div>` : ''}
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-val">${todayCount}</div><div class="kpi-lbl">${esc(txt.kpiToday)}</div></div>
+            <div class="kpi accent"><div class="kpi-val">${newCount}</div><div class="kpi-lbl">${esc(txt.kpiNew)}</div></div>
+            <div class="kpi"><div class="kpi-val">${confCount}</div><div class="kpi-lbl">${esc(txt.kpiConfirmed)}</div></div>
+            <div class="kpi accent"><div class="kpi-val">${fmtPrice(revenue)}</div><div class="kpi-lbl">${esc(txt.kpiRevenue)}</div></div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filters">
+              <button class="f-pill ${state.filter === 'all' ? 'active' : ''}" data-flt="all">${esc(txt.fAll)}</button>
+              <button class="f-pill ${state.filter === 'new' ? 'active' : ''}" data-flt="new">${esc(txt.fNew)} (${newCount})</button>
+              <button class="f-pill ${state.filter === 'confirmed' ? 'active' : ''}" data-flt="confirmed">${esc(txt.fConfirmed)}</button>
+              <button class="f-pill ${state.filter === 'cancelled' ? 'active' : ''}" data-flt="cancelled">${esc(txt.fCancelled)}</button>
+            </div>
+            <input class="search-inp" id="searchInp" value="${esc(state.search)}" placeholder="${esc(txt.searchPh)}">
+          </div>
+
+          <section>${listHtml}</section>
+        </main>
+      `;
+
+      bindLang();
+      document.getElementById('refBtn').onclick = fetchBookings;
+      document.getElementById('outBtn').onclick = () => {
+        sessionStorage.removeItem('kezek_adm_login');
+        sessionStorage.removeItem('kezek_adm_pass');
+        state.authOk = false;
+        state.login = '';
+        state.password = '';
+        state.rows = [];
+        render();
+      };
+      document.querySelectorAll('[data-flt]').forEach(btn => btn.onclick = () => {
+        state.filter = btn.dataset.flt;
+        renderDashboard();
+      });
+      document.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
+        setStatus(btn.dataset.id, btn.dataset.act);
+      });
+      const sInp = document.getElementById('searchInp');
+      sInp.oninput = () => {
+        state.search = sInp.value;
+        const pos = sInp.selectionStart;
+        renderDashboard();
+        const n = document.getElementById('searchInp');
+        if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+      };
+    }
+
+    function langHtml() {
+      return `<div class="lang-switch">
+        <button type="button" class="lang-btn ${state.lang === 'ru' ? 'active' : ''}" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn ${state.lang === 'kz' ? 'active' : ''}" data-lang="kz">KZ</button>
+      </div>`;
+    }
+    function bindLang() {
+      document.querySelectorAll('[data-lang]').forEach(btn => btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        render();
+      });
+    }
+    function getTodayStr() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmtPrice(v) { return Number(v || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+    function fmtDate(s) { const p = String(s).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : s; }
+    function dayHeading(dStr, todayStr) {
+      const txt = t();
+      const human = fmtDate(dStr);
+      if (dStr === todayStr) return `${txt.today} · ${human}`;
+      const p = todayStr.split('-');
+      const tm = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1)).toISOString().slice(0, 10);
+      if (dStr === tm) return `${txt.tomorrow} · ${human}`;
+      return human;
+    }
+    function initials(n) { return String(n || '').split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase(); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    if (state.login && state.password) {
+      fetchBookings();
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
