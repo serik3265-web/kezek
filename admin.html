@@ -42,7 +42,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Экран входа */
+    /* Вход */
     .login-wrap {
       min-height: 100dvh;
       display: flex;
@@ -65,11 +65,6 @@
       justify-content: space-between;
       margin-bottom: 24px;
     }
-    .login-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
     .logo-circle {
       width: 44px;
       height: 44px;
@@ -91,11 +86,7 @@
       margin: 0 0 6px;
       letter-spacing: -0.02em;
     }
-    .login-sub {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .login-sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
 
     .lang-switch {
       display: inline-flex;
@@ -120,34 +111,28 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 13px; }
     .field label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .pass-wrap {
-      position: relative;
-    }
-    .input {
+    .pass-wrap { position: relative; }
+    .input, .select {
       width: 100%;
-      height: 48px;
-      padding: 0 14px;
+      height: 46px;
+      padding: 0 13px;
       border: 1.5px solid var(--line);
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--bg);
       color: var(--text);
       font-size: 15px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
-    .input:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
+    .input:focus, .select:focus { border-color: var(--primary); background: var(--surface); }
     .pass-toggle {
       position: absolute;
       right: 10px;
@@ -159,8 +144,21 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px;
     }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--primary); }
 
     .err {
       background: var(--danger-soft);
@@ -168,16 +166,25 @@
       padding: 11px 13px;
       border-radius: 12px;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .ok-msg {
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
 
     .btn {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 18px;
+      min-height: 46px;
+      padding: 11px 16px;
       border: none;
-      border-radius: 13px;
-      font-size: 15px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -186,400 +193,257 @@
       justify-content: center;
       gap: 7px;
       text-decoration: none;
-      transition: background 0.15s, opacity 0.15s;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 6px 18px var(--primary-ring);
-    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px var(--primary-ring); }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--text);
-    }
-    .btn-ok {
-      background: var(--success);
-      color: #fff;
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-    .btn-wa {
-      background: #1FA855;
-      color: #fff;
-    }
-    .btn-sm {
-      min-height: 38px;
-      padding: 8px 13px;
-      font-size: 13px;
-      border-radius: 10px;
-      width: auto;
-    }
+    .btn-soft { background: var(--surface-soft); color: var(--text); }
+    .btn-ok { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-wa { background: #1FA855; color: #fff; }
+    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 13px; border-radius: 10px; width: auto; }
 
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 13px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .back-link:hover { color: var(--primary); }
+    .back-link { display: block; text-align: center; margin-top: 16px; color: var(--muted); font-size: 13px; text-decoration: none; font-weight: 600; }
 
-    /* Панель администратора */
+    /* Шапка кабинета */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 11px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .tb-left {
+    .tb-left { display: flex; align-items: center; gap: 11px; }
+    .tb-title { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .tb-sub { font-size: 12px; color: var(--muted); }
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 18px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Вкладки */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-    .tb-title {
+    .card-title {
       font-family: var(--serif);
       font-size: 20px;
       font-weight: 700;
-      line-height: 1.1;
-    }
-    .tb-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .tb-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin: 0;
     }
 
-    .main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 22px 18px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 15px 16px;
       box-shadow: var(--shadow-sm);
     }
-    .kpi-val {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--text);
-    }
+    .kpi-val { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.15; }
     .kpi.accent .kpi-val { color: var(--primary); }
-    .kpi-lbl {
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .kpi-lbl { margin-top: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .f-pill {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    .f-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .search-inp {
-      width: 260px;
-      height: 40px;
-      padding: 0 13px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-    .search-inp:focus { border-color: var(--primary); }
+    .f-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .search-inp { width: 250px; height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--text); font-size: 14px; outline: none; }
 
-    .day-heading {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 700;
-      margin: 8px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .day-count {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
+    .day-heading { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 12px 0 8px; display: flex; align-items: center; gap: 8px; }
+    .day-count { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-soft); padding: 2px 9px; border-radius: 999px; }
 
     .booking-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: 115px 1fr auto;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
     }
-    .booking-card.status-new {
-      border-color: var(--primary);
-      background: linear-gradient(0deg, var(--primary-soft), var(--primary-soft)), var(--surface);
-    }
-    .booking-card.status-cancelled { opacity: 0.58; }
-
-    .b-time {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .b-date {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .b-service {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .b-meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .booking-card.status-new { border-color: var(--primary); background: linear-gradient(0deg, var(--primary-soft), var(--primary-soft)), var(--surface); }
+    .booking-card.status-cancelled { opacity: 0.56; }
+    .b-time { font-size: 16px; font-weight: 800; }
+    .b-date { font-size: 12px; color: var(--muted); }
+    .b-service { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .b-meta { font-size: 13px; color: var(--muted); }
     .b-meta b { color: var(--text); }
-    .b-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .b-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+    .b-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .b-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .pill.new { background: var(--warning-soft); color: var(--warning); }
     .pill.confirmed { background: var(--success-soft); color: var(--success); }
     .pill.cancelled { background: var(--danger-soft); color: var(--danger); }
 
-    .empty-box {
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 16px;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
+    /* Строки услуг и мастеров */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
     }
+    .item-row:last-child { border-bottom: none; }
+    .item-title { font-size: 15px; font-weight: 700; }
+    .item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .item-inactive { opacity: 0.52; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); margin-left: 6px; }
+    .tag.pop { background: var(--warning-soft); color: var(--warning); }
+    .tag.off { background: var(--danger-soft); color: var(--danger); }
+
+    .empty-box { background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; padding: 34px 18px; text-align: center; color: var(--muted); }
+
+    /* Модалка редактирования */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 16, 17, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.26);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 18px; cursor: pointer; }
 
     @media (max-width: 780px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .search-inp { width: 100%; }
-      .booking-card {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .b-right {
-        align-items: flex-start;
-      }
-      .b-actions {
-        justify-content: flex-start;
-      }
+      .booking-card { grid-template-columns: 1fr; gap: 10px; }
+      .b-right { align-items: flex-start; }
+      .b-actions { justify-content: flex-start; }
       .tb-right { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
   <div id="root"></div>
+  <div id="modalRoot"></div>
 
   <script>
     const SUPABASE_URL = 'https://dgfqcrccupvjadugsrbx.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9qcqdpFb3_CQYHh4wqlcag_9aCej_f0';
-    const urlParams = new URLSearchParams(window.location.search);
-    const SALON_SLUG = urlParams.get('b') || 'aru-beauty';
-
-    const I18N = {
-      ru: {
-        panel: 'Кабинет администратора',
-        loginTitle: 'Вход для владельца',
-        loginSub: 'Введите логин и пароль, чтобы управлять записями.',
-        loginLbl: 'Логин',
-        passLbl: 'Пароль',
-        show: 'Показать',
-        hide: 'Скрыть',
-        signIn: 'Войти в кабинет',
-        signingIn: 'Проверяем...',
-        wrongCreds: 'Неверный логин или пароль.',
-        netErr: 'Ошибка соединения. Попробуйте ещё раз.',
-        toSite: 'Открыть сайт салона',
-        refresh: 'Обновить',
-        logout: 'Выйти',
-        kpiToday: 'Записей сегодня',
-        kpiNew: 'Ожидают подтверждения',
-        kpiConfirmed: 'Подтверждено',
-        kpiRevenue: 'Подтв. выручка',
-        fAll: 'Все',
-        fNew: 'Новые',
-        fConfirmed: 'Подтверждённые',
-        fCancelled: 'Отменённые',
-        searchPh: 'Поиск по имени или телефону...',
-        stNew: 'Новая',
-        stConfirmed: 'Подтверждена',
-        stCancelled: 'Отменена',
-        btnConfirm: 'Подтвердить',
-        btnCancel: 'Отменить',
-        btnCall: 'Позвонить',
-        btnWa: 'WhatsApp',
-        confirmCancelMsg: 'Отменить эту запись? Слот снова станет свободным.',
-        empty: 'Подходящих записей пока нет.',
-        today: 'Сегодня',
-        tomorrow: 'Завтра',
-        waReminder: function (r, bizName) {
-          return 'Здравствуйте, ' + r.client_name + '! Напоминаем о записи в ' + bizName +
-            ' на «' + r.service_name + '» ' + fmtDate(r.booking_date) + ' в ' + r.start_time + '.';
-        }
-      },
-      kz: {
-        panel: 'Әкімші кабинеті',
-        loginTitle: 'Иесіне кіру',
-        loginSub: 'Жазбаларды басқару үшін логин мен құпия сөзді енгізіңіз.',
-        loginLbl: 'Логин',
-        passLbl: 'Құпия сөз',
-        show: 'Көрсету',
-        hide: 'Жасыру',
-        signIn: 'Кабинетке кіру',
-        signingIn: 'Тексерілуде...',
-        wrongCreds: 'Логин немесе құпия сөз қате.',
-        netErr: 'Байланыс қатесі. Қайталап көріңіз.',
-        toSite: 'Салон сайтын ашу',
-        refresh: 'Жаңарту',
-        logout: 'Шығу',
-        kpiToday: 'Бүгінгі жазба',
-        kpiNew: 'Жаңа жазба',
-        kpiConfirmed: 'Расталды',
-        kpiRevenue: 'Расталған түсім',
-        fAll: 'Барлығы',
-        fNew: 'Жаңа',
-        fConfirmed: 'Расталған',
-        fCancelled: 'Болдырылмаған',
-        searchPh: 'Есімі немесе телефон...',
-        stNew: 'Жаңа',
-        stConfirmed: 'Расталды',
-        stCancelled: 'Болдырылмады',
-        btnConfirm: 'Растау',
-        btnCancel: 'Болдырмау',
-        btnCall: 'Қоңырау',
-        btnWa: 'WhatsApp',
-        confirmCancelMsg: 'Бұл жазбаны болдырмау керек пе? Уақыт қайта босайды.',
-        empty: 'Жазбалар табылмады.',
-        today: 'Бүгін',
-        tomorrow: 'Ертең',
-        waReminder: function (r, bizName) {
-          return 'Сәлеметсіз бе, ' + r.client_name + '! ' + bizName + ' салонындағы «' + r.service_name +
-            '» жазбаңызды еске саламыз: ' + fmtDate(r.booking_date) + ' сағат ' + r.start_time + '.';
-        }
-      }
-    };
+    const SALON_SLUG = new URLSearchParams(window.location.search).get('b') || 'aru-beauty';
 
     const state = {
       lang: 'ru',
+      tab: 'bookings', // bookings | services | masters | settings
       login: sessionStorage.getItem('kezek_adm_login') || '',
       password: sessionStorage.getItem('kezek_adm_pass') || '',
       showPass: false,
       authOk: false,
       loading: false,
       error: '',
-      bizName: 'Aru Beauty',
-      rows: [],
+      toast: '',
+      biz: null,
+      bookings: [],
+      services: [],
+      masters: [],
       filter: 'all',
-      search: ''
+      search: '',
+      // Модалка
+      modal: null // { type: 'service' | 'master', data: {...} }
     };
-
-    function t() { return I18N[state.lang]; }
 
     async function sbRpc(fn, body) {
       const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Content-Type': 'application/json'
-        },
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
       const data = await res.json().catch(() => null);
-      if (!res.ok) throw new Error('API error');
+      if (!res.ok) throw new Error((data && data.message) || 'API error');
       return data;
     }
 
-    async function fetchBookings() {
+    async function loadAll() {
       state.loading = true;
       state.error = '';
       render();
       try {
-        const res = await sbRpc('admin_get_bookings_auth', {
+        const res = await sbRpc('admin_get_manage_data', {
           p_slug: SALON_SLUG,
           p_login: state.login,
           p_password: state.password
@@ -587,106 +451,150 @@
         state.loading = false;
         if (!res || !res.ok) {
           state.authOk = false;
-          state.error = t().wrongCreds;
+          state.error = 'Неверный логин или пароль.';
           sessionStorage.removeItem('kezek_adm_login');
           sessionStorage.removeItem('kezek_adm_pass');
           render();
           return;
         }
         state.authOk = true;
-        state.bizName = res.business_name || 'Aru Beauty';
-        state.rows = res.bookings || [];
+        state.biz = res.business;
+        state.bookings = res.bookings || [];
+        state.services = res.services || [];
+        state.masters = res.specialists || [];
         sessionStorage.setItem('kezek_adm_login', state.login);
         sessionStorage.setItem('kezek_adm_pass', state.password);
-        document.title = state.bizName + ' — ' + t().panel;
+        document.title = state.biz.name + ' — Кабинет владельца';
         render();
       } catch (e) {
         state.loading = false;
-        state.error = t().netErr;
+        state.error = 'Ошибка соединения. Попробуйте ещё раз.';
         render();
       }
     }
 
-    async function setStatus(id, status) {
-      if (status === 'cancelled' && !window.confirm(t().confirmCancelMsg)) return;
-      try {
-        const res = await sbRpc('admin_set_status_auth', {
-          p_slug: SALON_SLUG,
-          p_login: state.login,
-          p_password: state.password,
-          p_booking_id: id,
-          p_status: status
-        });
-        if (res && res.ok) fetchBookings();
-      } catch (e) {
-        state.error = t().netErr;
-        render();
-      }
+    function flash(msg) {
+      state.toast = msg;
+      render();
+      setTimeout(() => { if (state.toast === msg) { state.toast = ''; render(); } }, 2800);
     }
 
     function render() {
-      if (!state.authOk) {
-        renderLogin();
-      } else {
-        renderDashboard();
-      }
+      if (!state.authOk) return renderLogin();
+      renderDashboard();
+      renderModal();
     }
 
     function renderLogin() {
-      const txt = t();
       document.getElementById('root').innerHTML = `
         <div class="login-wrap">
           <div class="login-card">
             <div class="login-brand">
-              <div class="login-logo">
+              <div style="display:flex;align-items:center;gap:12px">
                 <div class="logo-circle">AB</div>
                 <div>
-                  <div style="font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.1">Aru Beauty</div>
-                  <div style="font-size:12px;color:var(--muted)">${esc(txt.panel)}</div>
+                  <div style="font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.1">Kezek Admin</div>
+                  <div style="font-size:12px;color:var(--muted)">Кабинет владельца</div>
                 </div>
               </div>
-              ${langHtml()}
             </div>
-            <h1 class="login-title">${esc(txt.loginTitle)}</h1>
-            <p class="login-sub">${esc(txt.loginSub)}</p>
+            <h1 class="login-title">Вход в кабинет</h1>
+            <p class="login-sub">Управляйте записями, ценами, услугами, мастерами и графиком самостоятельно.</p>
             <form id="loginForm">
               <div class="field">
-                <label for="inpLogin">${esc(txt.loginLbl)}</label>
+                <label>Логин</label>
                 <input class="input" id="inpLogin" type="text" autocomplete="username" value="${esc(state.login)}" placeholder="admin" required>
               </div>
               <div class="field">
-                <label for="inpPass">${esc(txt.passLbl)}</label>
+                <label>Пароль</label>
                 <div class="pass-wrap">
                   <input class="input" id="inpPass" type="${state.showPass ? 'text' : 'password'}" autocomplete="current-password" value="${esc(state.password)}" placeholder="••••••••" required style="padding-right:82px">
-                  <button type="button" class="pass-toggle" id="togglePassBtn">${esc(state.showPass ? txt.hide : txt.show)}</button>
+                  <button type="button" class="pass-toggle" id="togglePassBtn">${state.showPass ? 'Скрыть' : 'Показать'}</button>
                 </div>
               </div>
               ${state.error ? `<div class="err">${esc(state.error)}</div>` : ''}
-              <button class="btn btn-primary" type="submit" ${state.loading ? 'disabled' : ''}>${esc(state.loading ? txt.signingIn : txt.signIn)}</button>
+              <button class="btn btn-primary" type="submit" ${state.loading ? 'disabled' : ''}>${state.loading ? 'Проверяем...' : 'Войти'}</button>
             </form>
-            <a class="back-link" href="./">← ${esc(txt.toSite)}</a>
+            <a class="back-link" href="./">← Открыть сайт салона</a>
           </div>
         </div>
       `;
-      bindLang();
       document.getElementById('inpLogin').oninput = e => state.login = e.target.value;
       document.getElementById('inpPass').oninput = e => state.password = e.target.value;
-      document.getElementById('togglePassBtn').onclick = () => {
-        state.showPass = !state.showPass;
-        renderLogin();
-      };
+      document.getElementById('togglePassBtn').onclick = () => { state.showPass = !state.showPass; renderLogin(); };
       document.getElementById('loginForm').onsubmit = e => {
         e.preventDefault();
         state.login = document.getElementById('inpLogin').value.trim();
         state.password = document.getElementById('inpPass').value;
-        fetchBookings();
+        loadAll();
       };
     }
 
     function renderDashboard() {
-      const txt = t();
+      const b = state.biz;
+      let content = '';
+      if (state.tab === 'bookings') content = renderBookingsTab();
+      if (state.tab === 'services') content = renderServicesTab();
+      if (state.tab === 'masters') content = renderMastersTab();
+      if (state.tab === 'settings') content = renderSettingsTab();
+
+      document.getElementById('root').innerHTML = `
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="tb-left">
+              <div class="logo-circle" style="width:38px;height:38px;font-size:15px">${esc(initials(b.name))}</div>
+              <div>
+                <div class="tb-title">${esc(b.name)}</div>
+                <div class="tb-sub">Кабинет владельца</div>
+              </div>
+            </div>
+            <div class="tb-right">
+              <a class="btn btn-soft btn-sm" href="./" target="_blank">Открыть сайт</a>
+              <button class="btn btn-soft btn-sm" id="refBtn">Обновить</button>
+              <button class="btn btn-danger btn-sm" id="outBtn">Выйти</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="main">
+          ${state.error ? `<div class="err">${esc(state.error)}</div>` : ''}
+          ${state.toast ? `<div class="ok-msg">${esc(state.toast)}</div>` : ''}
+
+          <div class="nav-tabs">
+            <button class="nav-tab ${state.tab === 'bookings' ? 'active' : ''}" data-tab="bookings">Записи (${state.bookings.length})</button>
+            <button class="nav-tab ${state.tab === 'services' ? 'active' : ''}" data-tab="services">Услуги и цены (${state.services.length})</button>
+            <button class="nav-tab ${state.tab === 'masters' ? 'active' : ''}" data-tab="masters">Мастера (${state.masters.length})</button>
+            <button class="nav-tab ${state.tab === 'settings' ? 'active' : ''}" data-tab="settings">График и настройки</button>
+          </div>
+
+          ${content}
+        </main>
+      `;
+
+      document.getElementById('refBtn').onclick = loadAll;
+      document.getElementById('outBtn').onclick = () => {
+        sessionStorage.removeItem('kezek_adm_login');
+        sessionStorage.removeItem('kezek_adm_pass');
+        state.authOk = false; state.login = ''; state.password = '';
+        render();
+      };
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.onclick = () => {
+        state.tab = btn.dataset.tab;
+        renderDashboard();
+      });
+
+      if (state.tab === 'bookings') bindBookingsTab();
+      if (state.tab === 'services') bindServicesTab();
+      if (state.tab === 'masters') bindMastersTab();
+      if (state.tab === 'settings') bindSettingsTab();
+    }
+
+    /* =================
+     * ВКЛАДКА 1: ЗАПИСИ
+     * ================= */
+    function renderBookingsTab() {
       const todayStr = getTodayStr();
-      const rows = state.rows;
+      const rows = state.bookings;
       const todayCount = rows.filter(r => r.booking_date === todayStr && r.status !== 'cancelled').length;
       const newCount = rows.filter(r => r.status === 'new').length;
       const confCount = rows.filter(r => r.status === 'confirmed').length;
@@ -700,109 +608,63 @@
       });
 
       const byDay = {};
-      filtered.forEach(r => {
-        if (!byDay[r.booking_date]) byDay[r.booking_date] = [];
-        byDay[r.booking_date].push(r);
-      });
-
-      let listHtml = '';
+      filtered.forEach(r => { (byDay[r.booking_date] = byDay[r.booking_date] || []).push(r); });
       const dates = Object.keys(byDay).sort();
-      if (!dates.length) {
-        listHtml = `<div class="empty-box">${esc(txt.empty)}</div>`;
-      } else {
-        dates.forEach(d => {
-          const items = byDay[d];
-          listHtml += `<div class="day-heading">${esc(dayHeading(d, todayStr))}<span class="day-count">${items.length}</span></div>`;
-          items.forEach(r => {
-            const stLabel = r.status === 'new' ? txt.stNew : (r.status === 'confirmed' ? txt.stConfirmed : txt.stCancelled);
-            const digits = String(r.client_phone || '').replace(/\D/g, '');
-            const waHref = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(txt.waReminder(r, state.bizName));
-            listHtml += `
-              <div class="booking-card status-${r.status}">
-                <div>
-                  <div class="b-time">${esc(r.start_time)}–${esc(r.end_time)}</div>
-                  <div class="b-date">${esc(fmtDate(r.booking_date))}</div>
-                </div>
-                <div>
-                  <div class="b-service">${esc(r.service_name)} · ${fmtPrice(r.price)}</div>
-                  <div class="b-meta"><b>${esc(r.client_name)}</b> · ${esc(r.client_phone)} · ${esc(r.specialist_name)}</div>
-                  ${r.comment ? `<div class="b-meta" style="margin-top:3px">“${esc(r.comment)}”</div>` : ''}
-                </div>
-                <div class="b-right">
-                  <span class="pill ${r.status}">${esc(stLabel)}</span>
-                  <div class="b-actions">
-                    ${r.status === 'new' ? `<button class="btn btn-ok btn-sm" data-act="confirmed" data-id="${r.id}">${esc(txt.btnConfirm)}</button>` : ''}
-                    ${r.status !== 'cancelled' ? `<button class="btn btn-danger btn-sm" data-act="cancelled" data-id="${r.id}">${esc(txt.btnCancel)}</button>` : ''}
-                    <a class="btn btn-soft btn-sm" href="tel:${esc(r.client_phone)}">${esc(txt.btnCall)}</a>
-                    <a class="btn btn-wa btn-sm" href="${esc(waHref)}" target="_blank" rel="noopener">${esc(txt.btnWa)}</a>
+
+      let listHtml = !dates.length
+        ? `<div class="empty-box">Ближайших записей пока нет.</div>`
+        : dates.map(d => {
+            const items = byDay[d];
+            return `<div class="day-heading">${esc(dayHeading(d, todayStr))}<span class="day-count">${items.length}</span></div>` +
+              items.map(r => {
+                const stLabel = r.status === 'new' ? 'Новая' : (r.status === 'confirmed' ? 'Подтверждена' : 'Отменена');
+                const digits = String(r.client_phone || '').replace(/\D/g, '');
+                const waText = `Здравствуйте, ${r.client_name}! Напоминаем о записи в ${state.biz.name} на «${r.service_name}» ${fmtDate(r.booking_date)} в ${r.start_time}.`;
+                return `<div class="booking-card status-${r.status}">
+                  <div>
+                    <div class="b-time">${esc(r.start_time)}–${esc(r.end_time)}</div>
+                    <div class="b-date">${esc(fmtDate(r.booking_date))}</div>
                   </div>
-                </div>
-              </div>
-            `;
-          });
-        });
-      }
+                  <div>
+                    <div class="b-service">${esc(r.service_name)} · ${fmtPrice(r.price)}</div>
+                    <div class="b-meta"><b>${esc(r.client_name)}</b> · ${esc(r.client_phone)} · ${esc(r.specialist_name)}</div>
+                    ${r.comment ? `<div class="b-meta">“${esc(r.comment)}”</div>` : ''}
+                  </div>
+                  <div class="b-right">
+                    <span class="pill ${r.status}">${stLabel}</span>
+                    <div class="b-actions">
+                      ${r.status === 'new' ? `<button class="btn btn-ok btn-sm" data-act="confirmed" data-id="${r.id}">Подтвердить</button>` : ''}
+                      ${r.status !== 'cancelled' ? `<button class="btn btn-danger btn-sm" data-act="cancelled" data-id="${r.id}">Отменить</button>` : ''}
+                      <a class="btn btn-soft btn-sm" href="tel:${esc(r.client_phone)}">Позвонить</a>
+                      <a class="btn btn-wa btn-sm" href="https://wa.me/${digits}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">WA</a>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('');
+          }).join('');
 
-      document.getElementById('root').innerHTML = `
-        <header class="topbar">
-          <div class="topbar-inner">
-            <div class="tb-left">
-              <div class="logo-circle" style="width:38px;height:38px;font-size:15px">${esc(initials(state.bizName))}</div>
-              <div>
-                <div class="tb-title">${esc(state.bizName)}</div>
-                <div class="tb-sub">${esc(txt.panel)}</div>
-              </div>
-            </div>
-            <div class="tb-right">
-              ${langHtml()}
-              <a class="btn btn-soft btn-sm" href="./" target="_blank">${esc(txt.toSite)}</a>
-              <button class="btn btn-soft btn-sm" id="refBtn">${esc(txt.refresh)}</button>
-              <button class="btn btn-danger btn-sm" id="outBtn">${esc(txt.logout)}</button>
-            </div>
+      return `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val">${todayCount}</div><div class="kpi-lbl">Сегодня</div></div>
+          <div class="kpi accent"><div class="kpi-val">${newCount}</div><div class="kpi-lbl">Новых</div></div>
+          <div class="kpi"><div class="kpi-val">${confCount}</div><div class="kpi-lbl">Подтверждено</div></div>
+          <div class="kpi accent"><div class="kpi-val">${fmtPrice(revenue)}</div><div class="kpi-lbl">Подтв. выручка</div></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters">
+            <button class="f-pill ${state.filter === 'all' ? 'active' : ''}" data-flt="all">Все</button>
+            <button class="f-pill ${state.filter === 'new' ? 'active' : ''}" data-flt="new">Новые (${newCount})</button>
+            <button class="f-pill ${state.filter === 'confirmed' ? 'active' : ''}" data-flt="confirmed">Подтверждённые</button>
+            <button class="f-pill ${state.filter === 'cancelled' ? 'active' : ''}" data-flt="cancelled">Отменённые</button>
           </div>
-        </header>
-
-        <main class="main">
-          ${state.error ? `<div class="err">${esc(state.error)}</div>` : ''}
-          <div class="kpi-grid">
-            <div class="kpi"><div class="kpi-val">${todayCount}</div><div class="kpi-lbl">${esc(txt.kpiToday)}</div></div>
-            <div class="kpi accent"><div class="kpi-val">${newCount}</div><div class="kpi-lbl">${esc(txt.kpiNew)}</div></div>
-            <div class="kpi"><div class="kpi-val">${confCount}</div><div class="kpi-lbl">${esc(txt.kpiConfirmed)}</div></div>
-            <div class="kpi accent"><div class="kpi-val">${fmtPrice(revenue)}</div><div class="kpi-lbl">${esc(txt.kpiRevenue)}</div></div>
-          </div>
-
-          <div class="toolbar">
-            <div class="filters">
-              <button class="f-pill ${state.filter === 'all' ? 'active' : ''}" data-flt="all">${esc(txt.fAll)}</button>
-              <button class="f-pill ${state.filter === 'new' ? 'active' : ''}" data-flt="new">${esc(txt.fNew)} (${newCount})</button>
-              <button class="f-pill ${state.filter === 'confirmed' ? 'active' : ''}" data-flt="confirmed">${esc(txt.fConfirmed)}</button>
-              <button class="f-pill ${state.filter === 'cancelled' ? 'active' : ''}" data-flt="cancelled">${esc(txt.fCancelled)}</button>
-            </div>
-            <input class="search-inp" id="searchInp" value="${esc(state.search)}" placeholder="${esc(txt.searchPh)}">
-          </div>
-
-          <section>${listHtml}</section>
-        </main>
+          <input class="search-inp" id="searchInp" value="${esc(state.search)}" placeholder="Поиск по имени или телефону...">
+        </div>
+        <div>${listHtml}</div>
       `;
+    }
 
-      bindLang();
-      document.getElementById('refBtn').onclick = fetchBookings;
-      document.getElementById('outBtn').onclick = () => {
-        sessionStorage.removeItem('kezek_adm_login');
-        sessionStorage.removeItem('kezek_adm_pass');
-        state.authOk = false;
-        state.login = '';
-        state.password = '';
-        state.rows = [];
-        render();
-      };
-      document.querySelectorAll('[data-flt]').forEach(btn => btn.onclick = () => {
-        state.filter = btn.dataset.flt;
-        renderDashboard();
-      });
-      document.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
-        setStatus(btn.dataset.id, btn.dataset.act);
-      });
+    function bindBookingsTab() {
+      document.querySelectorAll('[data-flt]').forEach(btn => btn.onclick = () => { state.filter = btn.dataset.flt; renderDashboard(); });
       const sInp = document.getElementById('searchInp');
       sInp.oninput = () => {
         state.search = sInp.value;
@@ -811,41 +673,305 @@
         const n = document.getElementById('searchInp');
         if (n) { n.focus(); n.setSelectionRange(pos, pos); }
       };
-    }
-
-    function langHtml() {
-      return `<div class="lang-switch">
-        <button type="button" class="lang-btn ${state.lang === 'ru' ? 'active' : ''}" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn ${state.lang === 'kz' ? 'active' : ''}" data-lang="kz">KZ</button>
-      </div>`;
-    }
-    function bindLang() {
-      document.querySelectorAll('[data-lang]').forEach(btn => btn.onclick = () => {
-        state.lang = btn.dataset.lang;
-        render();
+      document.querySelectorAll('[data-act]').forEach(btn => btn.onclick = async () => {
+        const st = btn.dataset.act;
+        if (st === 'cancelled' && !window.confirm('Отменить запись? Слот снова освободится.')) return;
+        await sbRpc('admin_set_status_auth', {
+          p_slug: SALON_SLUG, p_login: state.login, p_password: state.password,
+          p_booking_id: btn.dataset.id, p_status: st
+        });
+        flash(st === 'confirmed' ? 'Запись подтверждена' : 'Запись отменена');
+        loadAll();
       });
     }
+
+    /* ========================
+     * ВКЛАДКА 2: УСЛУГИ И ЦЕНЫ
+     * ======================== */
+    function renderServicesTab() {
+      return `<section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Услуги и цены</h2>
+          <button class="btn btn-primary btn-sm" id="addSrvBtn">+ Добавить услугу</button>
+        </div>
+        ${state.services.length ? state.services.map(s => {
+          const price = s.price_max && s.price_max > s.price_min ? `${fmtPrice(s.price_min)} – ${fmtPrice(s.price_max)}` : fmtPrice(s.price_min);
+          return `<div class="item-row ${s.is_active ? '' : 'item-inactive'}">
+            <div>
+              <div class="item-title">
+                ${esc(s.name_ru)}
+                ${s.is_popular ? '<span class="tag pop">🔥 Популярная</span>' : ''}
+                ${!s.is_active ? '<span class="tag off">Скрыта</span>' : ''}
+              </div>
+              <div class="item-sub">${esc(s.category_ru)} · ${s.duration_min} мин · <b>${price}</b></div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-soft btn-sm" data-edit-srv="${s.id}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del-srv="${s.id}">Удалить</button>
+            </div>
+          </div>`;
+        }).join('') : '<div class="empty-box">Услуг пока нет.</div>'}
+      </section>`;
+    }
+
+    function bindServicesTab() {
+      document.getElementById('addSrvBtn').onclick = () => {
+        state.modal = { type: 'service', data: { id: null, category_ru: 'Ногтевой сервис', category_kz: 'Тырнақ сервисі', name_ru: '', name_kz: '', duration_min: 60, price_min: 5000, price_max: '', is_popular: false, is_active: true, sort_order: state.services.length + 1 } };
+        renderModal();
+      };
+      document.querySelectorAll('[data-edit-srv]').forEach(btn => btn.onclick = () => {
+        const s = state.services.find(x => x.id === btn.dataset.editSrv);
+        state.modal = { type: 'service', data: Object.assign({}, s, { price_max: s.price_max || '' }) };
+        renderModal();
+      });
+      document.querySelectorAll('[data-del-srv]').forEach(btn => btn.onclick = async () => {
+        if (!window.confirm('Удалить эту услугу?')) return;
+        await sbRpc('admin_delete_service', { p_slug: SALON_SLUG, p_login: state.login, p_password: state.password, p_service_id: btn.dataset.delSrv });
+        flash('Услуга удалена');
+        loadAll();
+      });
+    }
+
+    /* =================
+     * ВКЛАДКА 3: МАСТЕРА
+     * ================= */
+    function renderMastersTab() {
+      return `<section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Мастера / специалисты</h2>
+          <button class="btn btn-primary btn-sm" id="addMasterBtn">+ Добавить мастера</button>
+        </div>
+        ${state.masters.length ? state.masters.map(m => `
+          <div class="item-row ${m.is_active ? '' : 'item-inactive'}">
+            <div>
+              <div class="item-title">${esc(m.name)} ${!m.is_active ? '<span class="tag off">Скрыт</span>' : ''}</div>
+              <div class="item-sub">${esc(m.role_ru)}${m.experience ? ' · ' + esc(m.experience) : ''}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-soft btn-sm" data-edit-m="${m.id}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del-m="${m.id}">Удалить</button>
+            </div>
+          </div>
+        `).join('') : '<div class="empty-box">Мастеров пока нет.</div>'}
+      </section>`;
+    }
+
+    function bindMastersTab() {
+      document.getElementById('addMasterBtn').onclick = () => {
+        state.modal = { type: 'master', data: { id: null, name: '', role_ru: 'Мастер', role_kz: 'Шебер', experience: '', is_active: true, sort_order: state.masters.length + 1 } };
+        renderModal();
+      };
+      document.querySelectorAll('[data-edit-m]').forEach(btn => btn.onclick = () => {
+        const m = state.masters.find(x => x.id === btn.dataset.editM);
+        state.modal = { type: 'master', data: Object.assign({}, m) };
+        renderModal();
+      });
+      document.querySelectorAll('[data-del-m]').forEach(btn => btn.onclick = async () => {
+        if (!window.confirm('Удалить этого мастера?')) return;
+        await sbRpc('admin_delete_specialist', { p_slug: SALON_SLUG, p_login: state.login, p_password: state.password, p_specialist_id: btn.dataset.delM });
+        flash('Мастер удалён');
+        loadAll();
+      });
+    }
+
+    /* ============================
+     * ВКЛАДКА 4: ГРАФИК И НАСТРОЙКИ
+     * ============================ */
+    function renderSettingsTab() {
+      const b = state.biz;
+      return `<section class="card">
+        <div class="card-head"><h2 class="card-title">График работы и контакты салона</h2></div>
+        <form id="settingsForm">
+          <div class="grid-2">
+            <div class="field"><label>Название салона</label><input class="input" id="sName" value="${esc(b.name)}" required></div>
+            <div class="field"><label>Адрес</label><input class="input" id="sAddr" value="${esc(b.address)}"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Подзаголовок (RU)</label><input class="input" id="sSubRu" value="${esc(b.subtitle_ru)}"></div>
+            <div class="field"><label>Подзаголовок (KZ)</label><input class="input" id="sSubKz" value="${esc(b.subtitle_kz)}"></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Начало работы</label><input class="input" id="sStart" type="time" value="${esc(String(b.work_start || '10:00').slice(0,5))}" required></div>
+            <div class="field"><label>Конец работы</label><input class="input" id="sEnd" type="time" value="${esc(String(b.work_end || '20:00').slice(0,5))}" required></div>
+            <div class="field"><label>Шаг слота (мин)</label><input class="input" id="sStep" type="number" min="10" max="120" step="5" value="${esc(b.slot_step_min || 30)}" required></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Телефон</label><input class="input" id="sPhone" value="${esc(b.phone)}"></div>
+            <div class="field"><label>WhatsApp (7700...)</label><input class="input" id="sWa" value="${esc(b.whatsapp)}"></div>
+            <div class="field"><label>Instagram (@...)</label><input class="input" id="sIg" value="${esc(b.instagram)}"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Ссылка на карту (2GIS)</label><input class="input" id="sMap" value="${esc(b.map_url)}"></div>
+            <div class="field"><label>Telegram Chat ID (уведомления)</label><input class="input" id="sTg" value="${esc(b.telegram_chat_id || '')}" placeholder="Например 123456789"></div>
+          </div>
+          <div class="field" style="max-width:320px">
+            <label>Новый пароль для входа (оставьте пустым, чтобы не менять)</label>
+            <input class="input" id="sNewPass" type="password" placeholder="Новый пароль">
+          </div>
+          <button class="btn btn-primary" type="submit" style="max-width:260px;margin-top:6px">Сохранить изменения</button>
+        </form>
+      </section>`;
+    }
+
+    function bindSettingsTab() {
+      document.getElementById('settingsForm').onsubmit = async e => {
+        e.preventDefault();
+        const newPass = document.getElementById('sNewPass').value;
+        try {
+          const res = await sbRpc('admin_save_settings', {
+            p_slug: SALON_SLUG,
+            p_login: state.login,
+            p_password: state.password,
+            p_name: document.getElementById('sName').value.trim(),
+            p_subtitle_ru: document.getElementById('sSubRu').value.trim(),
+            p_subtitle_kz: document.getElementById('sSubKz').value.trim(),
+            p_address: document.getElementById('sAddr').value.trim(),
+            p_phone: document.getElementById('sPhone').value.trim(),
+            p_whatsapp: document.getElementById('sWa').value.trim(),
+            p_instagram: document.getElementById('sIg').value.trim(),
+            p_map_url: document.getElementById('sMap').value.trim(),
+            p_work_start: document.getElementById('sStart').value,
+            p_work_end: document.getElementById('sEnd').value,
+            p_slot_step: parseInt(document.getElementById('sStep').value, 10) || 30,
+            p_telegram_chat_id: document.getElementById('sTg').value.trim(),
+            p_new_password: newPass || ''
+          });
+          if (res && res.ok) {
+            if (newPass) {
+              state.password = newPass;
+              sessionStorage.setItem('kezek_adm_pass', newPass);
+            }
+            flash('Настройки сохранены — сайт обновился сразу!');
+            loadAll();
+          }
+        } catch (err) {
+          state.error = 'Не удалось сохранить настройки.';
+          renderDashboard();
+        }
+      };
+    }
+
+    /* =================
+     * МОДАЛКА СОЗДАНИЯ / ПРАВКИ
+     * ================= */
+    function renderModal() {
+      const root = document.getElementById('modalRoot');
+      if (!state.modal) { root.innerHTML = ''; return; }
+      const { type, data } = state.modal;
+
+      if (type === 'service') {
+        root.innerHTML = `<div class="overlay" id="mOv"><div class="modal">
+          <div class="modal-head">
+            <h3 class="card-title">${data.id ? 'Изменить услугу' : 'Новая услуга'}</h3>
+            <button class="close-btn" id="mClose">×</button>
+          </div>
+          <form id="srvForm">
+            <div class="grid-2">
+              <div class="field"><label>Название (RU)</label><input class="input" id="fNameRu" value="${esc(data.name_ru)}" required></div>
+              <div class="field"><label>Название (KZ)</label><input class="input" id="fNameKz" value="${esc(data.name_kz)}" placeholder="Если пусто — как RU"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Категория (RU)</label><input class="input" id="fCatRu" value="${esc(data.category_ru)}" required></div>
+              <div class="field"><label>Категория (KZ)</label><input class="input" id="fCatKz" value="${esc(data.category_kz)}" placeholder="Если пусто — как RU"></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Цена от (₸)</label><input class="input" id="fPMin" type="number" min="0" value="${esc(data.price_min)}" required></div>
+              <div class="field"><label>Цена до (₸)</label><input class="input" id="fPMax" type="number" min="0" value="${esc(data.price_max)}" placeholder="Необяз."></div>
+              <div class="field"><label>Минут</label><input class="input" id="fDur" type="number" min="5" value="${esc(data.duration_min)}" required></div>
+            </div>
+            <div style="display:flex;gap:18px;margin:8px 0 16px;flex-wrap:wrap">
+              <label class="check-row"><input type="checkbox" id="fPop" ${data.is_popular ? 'checked' : ''}> 🔥 Популярная (акция / хит)</label>
+              <label class="check-row"><input type="checkbox" id="fAct" ${data.is_active ? 'checked' : ''}> Показывать на сайте</label>
+            </div>
+            <button class="btn btn-primary" type="submit">Сохранить услугу</button>
+          </form>
+        </div></div>`;
+
+        document.getElementById('mClose').onclick = () => { state.modal = null; renderModal(); };
+        document.getElementById('mOv').onclick = e => { if (e.target.id === 'mOv') { state.modal = null; renderModal(); } };
+        document.getElementById('srvForm').onsubmit = async e => {
+          e.preventDefault();
+          const pMaxRaw = document.getElementById('fPMax').value.trim();
+          const nRu = document.getElementById('fNameRu').value.trim();
+          const cRu = document.getElementById('fCatRu').value.trim();
+          await sbRpc('admin_save_service', {
+            p_slug: SALON_SLUG, p_login: state.login, p_password: state.password,
+            p_id: data.id || null,
+            p_category_ru: cRu,
+            p_category_kz: document.getElementById('fCatKz').value.trim() || cRu,
+            p_name_ru: nRu,
+            p_name_kz: document.getElementById('fNameKz').value.trim() || nRu,
+            p_duration_min: parseInt(document.getElementById('fDur').value, 10) || 60,
+            p_price_min: parseInt(document.getElementById('fPMin').value, 10) || 0,
+            p_price_max: pMaxRaw ? parseInt(pMaxRaw, 10) : null,
+            p_is_popular: document.getElementById('fPop').checked,
+            p_is_active: document.getElementById('fAct').checked,
+            p_sort_order: data.sort_order || 1
+          });
+          state.modal = null;
+          flash('Услуга сохранена!');
+          loadAll();
+        };
+      }
+
+      if (type === 'master') {
+        root.innerHTML = `<div class="overlay" id="mOv"><div class="modal">
+          <div class="modal-head">
+            <h3 class="card-title">${data.id ? 'Изменить мастера' : 'Новый мастер'}</h3>
+            <button class="close-btn" id="mClose">×</button>
+          </div>
+          <form id="mForm">
+            <div class="field"><label>Имя</label><input class="input" id="mName" value="${esc(data.name)}" required></div>
+            <div class="grid-2">
+              <div class="field"><label>Должность (RU)</label><input class="input" id="mRoleRu" value="${esc(data.role_ru)}"></div>
+              <div class="field"><label>Должность (KZ)</label><input class="input" id="mRoleKz" value="${esc(data.role_kz)}"></div>
+            </div>
+            <div class="field"><label>Опыт (например, 5 лет опыта)</label><input class="input" id="mExp" value="${esc(data.experience || '')}"></div>
+            <div style="margin:8px 0 16px">
+              <label class="check-row"><input type="checkbox" id="mAct" ${data.is_active ? 'checked' : ''}> Активен (виден клиентам)</label>
+            </div>
+            <button class="btn btn-primary" type="submit">Сохранить мастера</button>
+          </form>
+        </div></div>`;
+
+        document.getElementById('mClose').onclick = () => { state.modal = null; renderModal(); };
+        document.getElementById('mOv').onclick = e => { if (e.target.id === 'mOv') { state.modal = null; renderModal(); } };
+        document.getElementById('mForm').onsubmit = async e => {
+          e.preventDefault();
+          const rRu = document.getElementById('mRoleRu').value.trim();
+          await sbRpc('admin_save_specialist', {
+            p_slug: SALON_SLUG, p_login: state.login, p_password: state.password,
+            p_id: data.id || null,
+            p_name: document.getElementById('mName').value.trim(),
+            p_role_ru: rRu,
+            p_role_kz: document.getElementById('mRoleKz').value.trim() || rRu,
+            p_experience: document.getElementById('mExp').value.trim(),
+            p_is_active: document.getElementById('mAct').checked,
+            p_sort_order: data.sort_order || 1
+          });
+          state.modal = null;
+          flash('Мастер сохранён!');
+          loadAll();
+        };
+      }
+    }
+
     function getTodayStr() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
     function fmtPrice(v) { return Number(v || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
     function fmtDate(s) { const p = String(s).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : s; }
     function dayHeading(dStr, todayStr) {
-      const txt = t();
-      const human = fmtDate(dStr);
-      if (dStr === todayStr) return `${txt.today} · ${human}`;
+      const h = fmtDate(dStr);
+      if (dStr === todayStr) return `Сегодня · ${h}`;
       const p = todayStr.split('-');
       const tm = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1)).toISOString().slice(0, 10);
-      if (dStr === tm) return `${txt.tomorrow} · ${human}`;
-      return human;
+      return dStr === tm ? `Завтра · ${h}` : h;
     }
     function initials(n) { return String(n || '').split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase(); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-    if (state.login && state.password) {
-      fetchBookings();
-    } else {
-      render();
-    }
+    if (state.login && state.password) loadAll();
+    else render();
   </script>
 </body>
 </html>
