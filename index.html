@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Kezek — Онлайн-запись</title>
+  <style>
+    :root {
+      --primary: #C25975;
+      --primary-hover: #A84762;
+      --primary-soft: rgba(194, 89, 117, 0.11);
+      --primary-glow: rgba(194, 89, 117, 0.28);
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-2: #F0EFF2;
+      --text: #18181B;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.11);
+      --warning: #D97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --cover-grad: linear-gradient(135deg, #C25975 0%, #8A3F5B 100%);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0E0F12;
+      --surface: #17181D;
+      --surface-2: #22242C;
+      --text: #F4F4F5;
+      --text-muted: #9CA3AF;
+      --border: #2B2D37;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Верхняя панель демо-переключателя (скрывается при ?clean=1) */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .demo-bar::-webkit-scrollbar { display: none; }
+    .demo-pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.82);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .demo-pill.active {
+      background: #fff;
+      color: #18181B;
+      border-color: #fff;
+    }
+    .demo-pill.admin-pill {
+      border-color: rgba(255,255,255,0.35);
+      color: #FCD34D;
+    }
+    .demo-pill.admin-pill.active {
+      background: #F59E0B;
+      color: #111827;
+      border-color: #F59E0B;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Профиль-визитка */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cover {
+      height: 118px;
+      background: var(--cover-grad);
+      position: relative;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.22) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 90%, rgba(255,255,255,0.14) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .brand-chip {
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .lang-toggle {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: #18181B;
+    }
+
+    .lang-toggle.light {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .lang-toggle.light .lang-btn { color: var(--text-muted); }
+    .lang-toggle.light .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .profile-body {
+      padding: 0 18px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: -41px auto 10px;
+      background: var(--surface);
+      border: 4px solid var(--surface);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--cover-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .biz-name {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .biz-sub {
+      margin: 3px 0 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .biz-address {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .qa-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .qa-btn:active { transform: scale(0.97); }
+    .qa-btn svg { width: 19px; height: 19px; color: var(--primary); }
+
+    /* Вкладки */
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Поиск */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Аккордеоны категорий */
+    .cat-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-head {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .cat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-count {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .cat-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+    .cat-block.open .cat-chevron { transform: rotate(180deg); }
+    .cat-list {
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+    .cat-block.open .cat-list { display: block; }
+
+    .srv-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .srv-row:last-child { border-bottom: none; }
+    .srv-row:active { background: var(--surface-2); }
+    .srv-row.selected { background: var(--primary-soft); }
+    .srv-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .srv-meta {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .srv-price {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .srv-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .srv-row.selected .srv-arrow {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Карточки специалистов */
+    .spec-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .spec-card:last-child { margin-bottom: 0; }
+    .spec-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .spec-ava {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .spec-card.selected .spec-ava {
+      background: var(--primary);
+      color: #fff;
+    }
+    .spec-name { font-size: 15px; font-weight: 700; }
+    .spec-role { font-size: 13px; color: var(--text-muted); }
+
+    /* Горизонтальный выбор специалистов в шаге 2 */
+    .spec-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .spec-strip::-webkit-scrollbar { display: none; }
+    .spec-pill {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px 8px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .spec-pill.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .spec-pill-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .spec-pill.selected .spec-pill-ava {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Прогресс-бар шагов записи */
+    .booking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .step-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+    .step-item.active, .step-item.done { color: var(--primary); }
+    .step-item.active .step-bar, .step-item.done .step-bar { background: var(--primary); }
+
+    /* Календарь месяца */
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-month {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+    .cal-day {
+      height: 40px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cal-day.today {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cal-day:disabled {
+      opacity: 0.26;
+      cursor: not-allowed;
+    }
+
+    /* Слоты Утро / День / Вечер */
+    .slot-group { margin-top: 14px; }
+    .slot-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot-btn {
+      height: 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .slot-btn:disabled {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--text-muted);
+      opacity: 0.42;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Кнопки */
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-wa {
+      background: #1FA855;
+      color: #fff;
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      width: auto;
+    }
+    .btn-ok { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .sticky-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Поля формы */
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+
+    /* Сводка и успех */
+    .summary-box {
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .summary-row span:first-child { color: var(--text-muted); }
+    .summary-row span:last-child { font-weight: 700; text-align: right; }
+
+    .success-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 30px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 12px;
+    }
+
+    /* Админка */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .booking-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .booking-item.new {
+      border-color: var(--primary);
+      background: linear-gradient(0deg, var(--primary-soft), var(--primary-soft)), var(--surface);
+    }
+    .booking-item.cancelled { opacity: 0.55; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill.new { background: var(--warning-soft); color: var(--warning); }
+    .pill.confirmed { background: var(--success-soft); color: var(--success); }
+    .pill.cancelled { background: var(--danger-soft); color: var(--danger); }
+
+    .banner-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .powered {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+    .powered b { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar"></div>
+  <div class="shell" id="app">
+    <div class="card loader">
+      <div class="spinner"></div>
+      <div>Загрузка...</div>
+    </div>
+  </div>
+
+  <script>
+    /* =============================================
+     * ПОДКЛЮЧЕНИЕ К SUPABASE (публичный ключ!)
+     * ============================================= */
+    const SUPABASE_URL = 'https://dgfqcrccupvjadugsrbx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_9qcqdpFb3_CQYHh4wqlcag_9aCej_f0';
+
+    const DEMO_BIZ = [
+      { slug: 'aru-beauty', label: 'Бьюти' },
+      { slug: 'dent-plus', label: 'Стоматология' },
+      { slug: 'nomad-barber', label: 'Барбершоп' }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const CLEAN_MODE = urlParams.get('clean') === '1';
+
+    const I18N = {
+      ru: {
+        openUntil: 'Открыто до',
+        call: 'Позвонить',
+        whatsapp: 'WhatsApp',
+        map: '2GIS',
+        instagram: 'Instagram',
+        bookOnline: 'Записаться онлайн',
+        tabServices: 'Услуги',
+        tabSpecs: 'Специалисты',
+        tabAbout: 'О нас',
+        search: 'Поиск услуги...',
+        popular: 'Популярные',
+        min: 'мин',
+        anySpec: 'Любой свободный',
+        step1: 'Услуга',
+        step2: 'Время',
+        step3: 'Готово',
+        chooseService: 'Выберите услугу',
+        chooseTime: 'Выберите время',
+        confirmData: 'Ваши данные',
+        morning: 'Утро',
+        day: 'День',
+        evening: 'Вечер',
+        noSlots: 'На выбранный день свободных окон нет',
+        back: 'Назад',
+        next: 'Далее',
+        nameLabel: 'Ваше имя',
+        namePh: 'Например, Алина',
+        phoneLabel: 'Телефон (WhatsApp)',
+        phonePh: '+7 (700) 123-45-67',
+        commentLabel: 'Комментарий (необязательно)',
+        commentPh: 'Пожелания к визиту',
+        submit: 'Подтвердить запись',
+        saving: 'Сохраняем...',
+        errName: 'Введите имя (минимум 2 буквы).',
+        errPhone: 'Введите номер Казахстана: +7 и 10 цифр.',
+        errTaken: 'Это время только что заняли. Выберите другое окно.',
+        errNet: 'Ошибка соединения. Попробуйте ещё раз.',
+        doneTitle: 'Вы записаны!',
+        doneSub: 'Мы ждём вас. Детали визита ниже:',
+        addCal: 'Добавить в календарь',
+        sendWa: 'Написать в WhatsApp',
+        toHome: 'На страницу салона',
+        address: 'Адрес',
+        hours: 'Режим работы',
+        everyday: 'Ежедневно',
+        roleWord: { beauty: 'Мастер', dental: 'Врач', barber: 'Барбер' },
+        dow: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+        months: ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
+        monthsShort: ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],
+        waClient: function (b) {
+          return 'Здравствуйте! Я записался(лась) через Kezek.\nУслуга: ' + b.serviceName +
+            '\n' + b.roleWord + ': ' + b.specName +
+            '\nДата: ' + formatDateHuman(b.date) +
+            '\nВремя: ' + b.time;
+        },
+        // Админка
+        adminTitle: 'Кабинет владельца',
+        enterPin: 'Введите PIN-код (демо: 1234)',
+        login: 'Войти',
+        refresh: 'Обновить',
+        logout: 'Выйти',
+        kpiToday: 'Сегодня',
+        kpiNew: 'Новых',
+        kpiRev: 'Подтв. выручка',
+        fAll: 'Все',
+        fNew: 'Новые',
+        fConf: 'Подтв.',
+        emptyBookings: 'Ближайших записей пока нет.',
+        btnConfirm: 'Подтвердить',
+        btnCancel: 'Отменить',
+        stNew: 'Новая',
+        stConf: 'Подтверждена',
+        stCanc: 'Отменена',
+        confirmCancel: 'Отменить запись? Слот снова освободится.',
+        wrongPin: 'Неверный PIN-код.'
+      },
+      kz: {
+        openUntil: 'Ашық:',
+        call: 'Қоңырау',
+        whatsapp: 'WhatsApp',
+        map: '2GIS',
+        instagram: 'Instagram',
+        bookOnline: 'Онлайн жазылу',
+        tabServices: 'Қызметтер',
+        tabSpecs: 'Мамандар',
+        tabAbout: 'Біз туралы',
+        search: 'Қызмет іздеу...',
+        popular: 'Танымал',
+        min: 'мин',
+        anySpec: 'Кез келген бос',
+        step1: 'Қызмет',
+        step2: 'Уақыт',
+        step3: 'Дайын',
+        chooseService: 'Қызметті таңдаңыз',
+        chooseTime: 'Уақытты таңдаңыз',
+        confirmData: 'Деректеріңіз',
+        morning: 'Таң',
+        day: 'Күндіз',
+        evening: 'Кеш',
+        noSlots: 'Бұл күні бос уақыт жоқ',
+        back: 'Артқа',
+        next: 'Келесі',
+        nameLabel: 'Есіміңіз',
+        namePh: 'Мысалы, Алина',
+        phoneLabel: 'Телефон (WhatsApp)',
+        phonePh: '+7 (700) 123-45-67',
+        commentLabel: 'Пікір (міндетті емес)',
+        commentPh: 'Қосымша тілектер',
+        submit: 'Жазбаны растау',
+        saving: 'Сақталуда...',
+        errName: 'Есіміңізді енгізіңіз (кемі 2 әріп).',
+        errPhone: 'Қазақстан нөмірін енгізіңіз: +7 және 10 сан.',
+        errTaken: 'Бұл уақыт бос емес. Басқа уақыт таңдаңыз.',
+        errNet: 'Байланыс қатесі. Қайталап көріңіз.',
+        doneTitle: 'Сіз жазылдыңыз!',
+        doneSub: 'Сізді күтеміз. Жазба мәліметтері:',
+        addCal: 'Күнтізбеге қосу',
+        sendWa: 'WhatsApp-қа жазу',
+        toHome: 'Басты бетке',
+        address: 'Мекенжай',
+        hours: 'Жұмыс уақыты',
+        everyday: 'Күн сайын',
+        roleWord: { beauty: 'Шебер', dental: 'Дәрігер', barber: 'Барбер' },
+        dow: ['Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб', 'Жс'],
+        months: ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+        monthsShort: ['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'],
+        waClient: function (b) {
+          return 'Сәлеметсіз бе! Мен Kezek арқылы жазылдым.\nҚызмет: ' + b.serviceName +
+            '\n' + b.roleWord + ': ' + b.specName +
+            '\nКүні: ' + formatDateHuman(b.date) +
+            '\nУақыты: ' + b.time;
+        },
+        adminTitle: 'Иесінің кабинеті',
+        enterPin: 'PIN-кодты енгізіңіз (демо: 1234)',
+        login: 'Кіру',
+        refresh: 'Жаңарту',
+        logout: 'Шығу',
+        kpiToday: 'Бүгін',
+        kpiNew: 'Жаңа',
+        kpiRev: 'Түсім',
+        fAll: 'Барлығы',
+        fNew: 'Жаңа',
+        fConf: 'Расталды',
+        emptyBookings: 'Алдағы жазбалар жоқ.',
+        btnConfirm: 'Растау',
+        btnCancel: 'Болдырмау',
+        stNew: 'Жаңа',
+        stConf: 'Расталды',
+        stCanc: 'Болдырылмады',
+        confirmCancel: 'Жазбаны болдырмау керек пе?',
+        wrongPin: 'PIN-код қате.'
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      slug: urlParams.get('b') || 'aru-beauty',
+      view: urlParams.get('admin') === '1' ? 'admin' : 'profile', // profile | step1 | step2 | step3 | done | admin
+      tab: 'services',
+      search: '',
+      openCats: { popular: true },
+      biz: null,
+      services: [],
+      specialists: [],
+      busySlots: [],
+      loadingSlots: false,
+      // Выбор
+      service: null,
+      specId: 'ANY',
+      date: getLocalTodayStr(),
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      slot: '',
+      clientName: '',
+      phone: '',
+      comment: '',
+      formError: '',
+      saving: false,
+      bookingDone: null,
+      // Админка
+      adminPin: sessionStorage.getItem('kezek_pin') || '',
+      adminOk: false,
+      adminErr: '',
+      adminFilter: 'all',
+      adminRows: []
+    };
+
+    function t() { return I18N[state.lang]; }
+
+    /* =================
+     * API SUPABASE
+     * ================= */
+    async function sbFetch(path, options) {
+      const headers = Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      }, (options && options.headers) || {});
+      const res = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }));
+      const data = await res.json().catch(function () { return null; });
+      if (!res.ok) throw new Error((data && data.message) || 'API error');
+      return data;
+    }
+
+    async function loadBusiness(slug) {
+      state.slug = slug;
+      state.service = null;
+      state.specId = 'ANY';
+      state.slot = '';
+      state.search = '';
+      state.bookingDone = null;
+      state.openCats = { popular: true };
+      renderDemoBar();
+
+      document.getElementById('app').innerHTML = '<div class="card loader"><div class="spinner"></div></div>';
+
+      try {
+        const bizArr = await sbFetch('/rest/v1/rpc/get_business_by_slug', {
+          method: 'POST',
+          body: JSON.stringify({ p_slug: slug })
+        });
+        if (!bizArr || !bizArr.length) throw new Error('Бизнес не найден');
+        state.biz = bizArr[0];
+        applyTheme(state.biz);
+
+        const [services, specs] = await Promise.all([
+          sbFetch('/rest/v1/services?business_id=eq.' + state.biz.id + '&is_active=eq.true&order=sort_order.asc'),
+          sbFetch('/rest/v1/specialists?business_id=eq.' + state.biz.id + '&is_active=eq.true&order=sort_order.asc')
+        ]);
+        state.services = services || [];
+        state.specialists = specs || [];
+        document.title = state.biz.name + ' — Kezek';
+
+        if (state.view === 'admin') {
+          if (state.adminPin) loadAdmin();
+          else renderAdminLogin();
+        } else {
+          render();
+        }
+      } catch (e) {
+        document.getElementById('app').innerHTML =
+          '<div class="card"><div class="banner-err">' + esc(t().errNet) + '</div>' +
+          '<button class="btn btn-primary" onclick="loadBusiness(state.slug)">OK</button></div>';
+      }
+    }
+
+    async function loadBusySlots(dateStr) {
+      state.loadingSlots = true;
+      render();
+      try {
+        const rows = await sbFetch('/rest/v1/rpc/get_busy_slots', {
+          method: 'POST',
+          body: JSON.stringify({ p_business_id: state.biz.id, p_date: dateStr })
+        });
+        state.busySlots = rows || [];
+      } catch (e) {
+        state.busySlots = [];
+      }
+      state.loadingSlots = false;
+      render();
+    }
+
+    /* =================
+     * ТЕМЫ ПО НИШАМ
+     * ================= */
+    function applyTheme(biz) {
+      const hex = biz.primary_color || '#C25975';
+      const r = parseInt(hex.slice(1, 3), 16) || 194;
+      const g = parseInt(hex.slice(3, 5), 16) || 89;
+      const b = parseInt(hex.slice(5, 7), 16) || 117;
+      const root = document.documentElement.style;
+      root.setProperty('--primary', hex);
+      root.setProperty('--primary-hover', 'rgb(' + Math.max(0, r - 20) + ',' + Math.max(0, g - 20) + ',' + Math.max(0, b - 20) + ')');
+      root.setProperty('--primary-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.13)');
+      root.setProperty('--primary-glow', 'rgba(' + r + ',' + g + ',' + b + ',0.28)');
+
+      if (biz.niche === 'barber') {
+        document.body.setAttribute('data-theme', 'dark');
+        root.setProperty('--cover-grad', 'linear-gradient(135deg, #27272A 0%, #D97706 140%)');
+      } else if (biz.niche === 'dental') {
+        document.body.removeAttribute('data-theme');
+        root.setProperty('--cover-grad', 'linear-gradient(135deg, #0F766E 0%, #14B8A6 100%)');
+      } else {
+        document.body.removeAttribute('data-theme');
+        root.setProperty('--cover-grad', 'linear-gradient(135deg, ' + hex + ' 0%, #7C3E58 100%)');
+      }
+    }
+
+    function renderDemoBar() {
+      const bar = document.getElementById('demoBar');
+      if (CLEAN_MODE) {
+        bar.style.display = 'none';
+        return;
+      }
+      let html = DEMO_BIZ.map(function (d) {
+        const active = state.view !== 'admin' && state.slug === d.slug;
+        return '<button class="demo-pill ' + (active ? 'active' : '') + '" data-demo="' + d.slug + '">' + esc(d.label) + '</button>';
+      }).join('');
+      html += '<button class="demo-pill admin-pill ' + (state.view === 'admin' ? 'active' : '') + '" id="demoAdminBtn">Админка</button>';
+      bar.innerHTML = html;
+
+      bar.querySelectorAll('[data-demo]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.view = 'profile';
+          loadBusiness(btn.getAttribute('data-demo'));
+        });
+      });
+      document.getElementById('demoAdminBtn').addEventListener('click', function () {
+        state.view = 'admin';
+        renderDemoBar();
+        if (state.adminPin) loadAdmin();
+        else renderAdminLogin();
+      });
+    }
+
+    /* =================
+     * РОУТИНГ ЭКРАНОВ
+     * ================= */
+    function render() {
+      if (!state.biz) return;
+      if (state.view === 'admin') {
+        if (state.adminOk) renderAdminPanel();
+        else renderAdminLogin();
+        return;
+      }
+      if (state.view === 'step1') return renderStep1();
+      if (state.view === 'step2') return renderStep2();
+      if (state.view === 'step3') return renderStep3();
+      if (state.view === 'done') return renderDone();
+      renderProfile();
+    }
+
+    /* =================
+     * ЭКРАН 1: ВИЗИТКА
+     * ================= */
+    function renderProfile() {
+      const txt = t();
+      const b = state.biz;
+      const sub = state.lang === 'kz' ? b.subtitle_kz : b.subtitle_ru;
+      const initials = b.name.split(' ').slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
+      const workEnd = String(b.work_end || '20:00').slice(0, 5);
+      const workStart = String(b.work_start || '10:00').slice(0, 5);
+      const waHref = b.whatsapp ? 'https://wa.me/' + b.whatsapp.replace(/\D/g, '') : '#';
+      const igHref = b.instagram ? 'https://instagram.com/' + b.instagram.replace('@', '') : '#';
+
+      let html = '' +
+        '<section class="profile-card">' +
+          '<div class="cover">' +
+            '<span class="brand-chip">' + esc(sub || 'Онлайн-запись') + '</span>' +
+            langToggleHtml(false) +
+          '</div>' +
+          '<div class="profile-body">' +
+            '<div class="avatar"><div class="avatar-inner">' + esc(initials) + '</div></div>' +
+            '<h1 class="biz-name">' + esc(b.name) + '</h1>' +
+            '<p class="biz-sub">' + esc(sub) + '</p>' +
+            '<div class="status-row"><span class="status-dot"></span>' + esc(txt.openUntil + ' ' + workEnd) + '</div>' +
+            '<div class="biz-address">' + esc(b.address) + '</div>' +
+            '<div class="quick-actions">' +
+              '<a class="qa-btn" href="tel:' + esc(b.phone) + '">' + iconPhone() + '<span>' + esc(txt.call) + '</span></a>' +
+              '<a class="qa-btn" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + iconWa() + '<span>' + esc(txt.whatsapp) + '</span></a>' +
+              '<a class="qa-btn" href="' + esc(b.map_url || '#') + '" target="_blank" rel="noopener">' + iconMap() + '<span>' + esc(txt.map) + '</span></a>' +
+              '<a class="qa-btn" href="' + esc(igHref) + '" target="_blank" rel="noopener">' + iconIg() + '<span>' + esc(txt.instagram) + '</span></a>' +
+            '</div>' +
+            '<button class="btn btn-primary" id="startBookBtn">' + esc(txt.bookOnline) + '</button>' +
+          '</div>' +
+        '</section>' +
+        '<div class="tabs">' +
+          '<button class="tab-btn ' + (state.tab === 'services' ? 'active' : '') + '" data-tab="services">' + esc(txt.tabServices) + ' (' + state.services.length + ')</button>' +
+          '<button class="tab-btn ' + (state.tab === 'specs' ? 'active' : '') + '" data-tab="specs">' + esc(txt.tabSpecs) + ' (' + state.specialists.length + ')</button>' +
+          '<button class="tab-btn ' + (state.tab === 'about' ? 'active' : '') + '" data-tab="about">' + esc(txt.tabAbout) + '</button>' +
+        '</div>';
+
+      if (state.tab === 'services') {
+        html += '<section class="card">' + renderServicesCatalog(false) + '</section>';
+      } else if (state.tab === 'specs') {
+        html += '<section class="card">';
+        state.specialists.forEach(function (sp) {
+          const role = state.lang === 'kz' ? sp.role_kz : sp.role_ru;
+          html += '<button class="spec-card" data-pick-spec="' + sp.id + '">' +
+            '<div class="spec-ava">' + esc(getInitials(sp.name)) + '</div>' +
+            '<div><div class="spec-name">' + esc(sp.name) + '</div>' +
+            '<div class="spec-role">' + esc(role + (sp.experience ? ' · ' + sp.experience : '')) + '</div></div>' +
+          '</button>';
+        });
+        html += '</section>';
+      } else {
+        html += '<section class="card">' +
+          '<div class="summary-box" style="margin-bottom:0">' +
+            '<div class="summary-row"><span>' + esc(txt.address) + '</span><span>' + esc(b.address) + '</span></div>' +
+            '<div class="summary-row"><span>' + esc(txt.hours) + '</span><span>' + esc(txt.everyday + ', ' + workStart + '–' + workEnd) + '</span></div>' +
+            '<div class="summary-row"><span>Телефон</span><span>' + esc(b.phone) + '</span></div>' +
+          '</div>' +
+        '</section>';
+      }
+
+      html += poweredHtml();
+      document.getElementById('app').innerHTML = html;
+      bindLang();
+      bindCatalogEvents();
+
+      document.getElementById('startBookBtn').addEventListener('click', function () {
+        state.view = 'step1';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.querySelectorAll('[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tab = btn.getAttribute('data-tab');
+          render();
+        });
+      });
+      document.querySelectorAll('[data-pick-spec]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.specId = btn.getAttribute('data-pick-spec');
+          state.view = 'step1';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderServicesCatalog(inStep) {
+      const txt = t();
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.services.filter(function (s) {
+        if (!q) return true;
+        return (s.name_ru + ' ' + s.name_kz + ' ' + s.category_ru + ' ' + s.category_kz).toLowerCase().indexOf(q) !== -1;
+      });
+
+      let html = '<div class="search-wrap">' + iconSearch() +
+        '<input class="search-input" id="srvSearch" placeholder="' + esc(txt.search) + '" value="' + esc(state.search) + '">' +
+        '</div>';
+
+      const popular = filtered.filter(function (s) { return s.is_popular; });
+      if (popular.length) {
+        const isOpen = state.openCats.popular !== false || Boolean(q);
+        html += '<div class="cat-block ' + (isOpen ? 'open' : '') + '">' +
+          '<button type="button" class="cat-head" data-cat="popular">' +
+            '<span class="cat-head-left"><span>🔥 ' + esc(txt.popular) + '</span><span class="cat-count">(' + popular.length + ')</span></span>' +
+            iconChevron() +
+          '</button>' +
+          '<div class="cat-list">' + popular.map(srvRowHtml).join('') + '</div>' +
+        '</div>';
+      }
+
+      const groups = {};
+      filtered.forEach(function (s) {
+        const cat = state.lang === 'kz' ? s.category_kz : s.category_ru;
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(s);
+      });
+
+      Object.keys(groups).forEach(function (catName) {
+        const items = groups[catName];
+        const isOpen = Boolean(state.openCats[catName]) || Boolean(q) || Object.keys(groups).length <= 2;
+        html += '<div class="cat-block ' + (isOpen ? 'open' : '') + '">' +
+          '<button type="button" class="cat-head" data-cat="' + esc(catName) + '">' +
+            '<span class="cat-head-left"><span>' + esc(catName) + '</span><span class="cat-count">(' + items.length + ')</span></span>' +
+            iconChevron() +
+          '</button>' +
+          '<div class="cat-list">' + items.map(srvRowHtml).join('') + '</div>' +
+        '</div>';
+      });
+
+      return html;
+    }
+
+    function srvRowHtml(s) {
+      const name = state.lang === 'kz' ? s.name_kz : s.name_ru;
+      const isSel = state.service && state.service.id === s.id;
+      const priceText = s.price_max && s.price_max > s.price_min
+        ? formatPrice(s.price_min) + ' – ' + formatPrice(s.price_max)
+        : formatPrice(s.price_min);
+      return '<button type="button" class="srv-row ' + (isSel ? 'selected' : '') + '" data-srv="' + s.id + '">' +
+        '<div>' +
+          '<div class="srv-title">' + esc(name) + '</div>' +
+          '<div class="srv-meta"><span class="srv-price">' + priceText + '</span> · ' + s.duration_min + ' ' + esc(t().min) + '</div>' +
+        '</div>' +
+        '<div class="srv-arrow">' + (isSel ? '✓' : '›') + '</div>' +
+      '</button>';
+    }
+
+    function bindCatalogEvents() {
+      const inp = document.getElementById('srvSearch');
+      if (inp) {
+        inp.addEventListener('input', function () {
+          state.search = inp.value;
+          const pos = inp.selectionStart;
+          render();
+          const newInp = document.getElementById('srvSearch');
+          if (newInp) { newInp.focus(); newInp.setSelectionRange(pos, pos); }
+        });
+      }
+      document.querySelectorAll('[data-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-cat');
+          const block = btn.closest('.cat-block');
+          const nowOpen = !block.classList.contains('open');
+          state.openCats[cat] = nowOpen;
+          block.classList.toggle('open', nowOpen);
+        });
+      });
+      document.querySelectorAll('[data-srv]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-srv');
+          state.service = state.services.find(function (s) { return s.id === id; });
+          state.slot = '';
+          state.view = 'step2';
+          loadBusySlots(state.date);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    /* =================
+     * ШАГ 1: УСЛУГА
+     * ================= */
+    function renderStep1() {
+      const txt = t();
+      let html = bookingTopHtml(1, txt.chooseService, 'profile') +
+        '<section class="card">' + renderServicesCatalog(true) + '</section>';
+      document.getElementById('app').innerHTML = html;
+      bindLang();
+      bindBack('profile');
+      bindCatalogEvents();
+    }
+
+    /* =================
+     * ШАГ 2: СПЕЦИАЛИСТ + КАЛЕНДАРЬ + УТРО/ДЕНЬ/ВЕЧЕР
+     * ================= */
+    function renderStep2() {
+      const txt = t();
+      const srvName = state.lang === 'kz' ? state.service.name_kz : state.service.name_ru;
+
+      let html = bookingTopHtml(2, txt.chooseTime, 'step1');
+
+      // Мини-полоса выбранной услуги
+      html += '<div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">' +
+        '<div><div style="font-weight:700;font-size:14px;">' + esc(srvName) + '</div>' +
+        '<div style="font-size:12px;color:var(--text-muted)">' + state.service.duration_min + ' ' + esc(txt.min) + '</div></div>' +
+        '<div style="font-weight:800;color:var(--primary)">' + formatPrice(state.service.price_min) + '</div>' +
+      '</div>';
+
+      // Выбор специалиста
+      html += '<section class="card">' +
+        '<div class="slot-group-title" style="margin-top:0">' + esc(txt.roleWord[state.biz.niche] || 'Специалист') + '</div>' +
+        '<div class="spec-strip">' +
+          '<button class="spec-pill ' + (state.specId === 'ANY' ? 'selected' : '') + '" data-spec="ANY">' +
+            '<span class="spec-pill-ava">★</span><span>' + esc(txt.anySpec) + '</span>' +
+          '</button>' +
+          state.specialists.map(function (sp) {
+            return '<button class="spec-pill ' + (state.specId === sp.id ? 'selected' : '') + '" data-spec="' + sp.id + '">' +
+              '<span class="spec-pill-ava">' + esc(getInitials(sp.name)) + '</span><span>' + esc(sp.name) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</section>';
+
+      // Календарь
+      html += '<section class="card">' + renderCalendar() + '</section>';
+
+      // Слоты Утро / День / Вечер
+      html += '<section class="card">';
+      if (state.loadingSlots) {
+        html += '<div class="loader" style="padding:18px"><div class="spinner"></div></div>';
+      } else {
+        const allSlots = buildDaySlots();
+        const morning = allSlots.filter(function (s) { return s.min < 12 * 60; });
+        const day = allSlots.filter(function (s) { return s.min >= 12 * 60 && s.min < 17 * 60; });
+        const evening = allSlots.filter(function (s) { return s.min >= 17 * 60; });
+        const freeCount = allSlots.filter(function (s) { return !s.busy; }).length;
+
+        if (!freeCount) {
+          html += '<div class="loader" style="padding:16px">' + esc(txt.noSlots) + '</div>';
+        } else {
+          if (morning.length) html += renderSlotGroup(txt.morning, morning);
+          if (day.length) html += renderSlotGroup(txt.day, day);
+          if (evening.length) html += renderSlotGroup(txt.evening, evening);
+        }
+      }
+      html += '</section>';
+
+      html += '<div class="sticky-footer">' +
+        '<button class="btn btn-secondary" style="width:36%" id="prevBtn">' + esc(txt.back) + '</button>' +
+        '<button class="btn btn-primary" style="width:64%" id="nextBtn"' + (state.slot ? '' : ' disabled') + '>' + esc(txt.next) + '</button>' +
+      '</div>';
+
+      document.getElementById('app').innerHTML = html;
+      bindLang();
+      bindBack('step1');
+      document.getElementById('prevBtn').addEventListener('click', function () { state.view = 'step1'; render(); });
+      document.getElementById('nextBtn').addEventListener('click', function () {
+        if (!state.slot) return;
+        state.view = 'step3';
+        state.formError = '';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('[data-spec]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.specId = btn.getAttribute('data-spec');
+          state.slot = '';
+          render();
+        });
+      });
+
+      const prevM = document.getElementById('calPrev');
+      const nextM = document.getElementById('calNext');
+      if (prevM) prevM.addEventListener('click', function () {
+        state.calMonth--;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+        render();
+      });
+      if (nextM) nextM.addEventListener('click', function () {
+        state.calMonth++;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+        render();
+      });
+
+      document.querySelectorAll('[data-cal-date]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.date = btn.getAttribute('data-cal-date');
+          state.slot = '';
+          loadBusySlots(state.date);
+        });
+      });
+
+      document.querySelectorAll('[data-slot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.slot = btn.getAttribute('data-slot');
+          render();
+        });
+      });
+    }
+
+    function renderCalendar() {
+      const txt = t();
+      const y = state.calYear;
+      const m = state.calMonth;
+      const first = new Date(y, m, 1);
+      const startOffset = (first.getDay() + 6) % 7; // Пн = 0
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const todayStr = getLocalTodayStr();
+
+      let html = '<div class="cal-head">' +
+        '<button type="button" class="icon-btn" id="calPrev" aria-label="prev">‹</button>' +
+        '<div class="cal-month">' + esc(txt.months[m] + ' ' + y) + '</div>' +
+        '<button type="button" class="icon-btn" id="calNext" aria-label="next">›</button>' +
+      '</div><div class="cal-grid">' +
+        txt.dow.map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join('');
+
+      for (let i = 0; i < startOffset; i++) html += '<div></div>';
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = y + '-' + pad2(m + 1) + '-' + pad2(day);
+        const isPast = dStr < todayStr;
+        const isToday = dStr === todayStr;
+        const isSel = dStr === state.date;
+        html += '<button type="button" class="cal-day ' + (isToday ? 'today ' : '') + (isSel ? 'selected' : '') + '"' +
+          ' data-cal-date="' + dStr + '"' + (isPast ? ' disabled' : '') + '>' + day + '</button>';
+      }
+      return html + '</div>';
+    }
+
+    function buildDaySlots() {
+      const startMin = hmToMin(String(state.biz.work_start || '10:00').slice(0, 5));
+      const endMin = hmToMin(String(state.biz.work_end || '20:00').slice(0, 5));
+      const step = state.biz.slot_step_min || 30;
+      const dur = state.service.duration_min || 60;
+      const todayStr = getLocalTodayStr();
+      const isToday = state.date === todayStr;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      const candidates = state.specId === 'ANY'
+        ? state.specialists
+        : state.specialists.filter(function (sp) { return sp.id === state.specId; });
+
+      const out = [];
+      for (let s = startMin; s + dur <= endMin; s += step) {
+        if (isToday && s <= nowMin) continue;
+        const e = s + dur;
+        const hasFree = candidates.some(function (sp) {
+          return !state.busySlots.some(function (bs) {
+            if (bs.specialist_id !== sp.id) return false;
+            const bS = hmToMin(String(bs.start_time).slice(0, 5));
+            const bE = hmToMin(String(bs.end_time).slice(0, 5));
+            return s < bE && e > bS;
+          });
+        });
+        out.push({ time: minToHm(s), min: s, busy: !hasFree });
+      }
+      return out;
+    }
+
+    function renderSlotGroup(title, slots) {
+      return '<div class="slot-group" style="margin-top:10px">' +
+        '<div class="slot-group-title">' + esc(title) + '</div>' +
+        '<div class="slots-grid">' +
+          slots.map(function (s) {
+            return '<button type="button" class="slot-btn ' + (state.slot === s.time ? 'selected' : '') + '"' +
+              ' data-slot="' + s.time + '"' + (s.busy ? ' disabled' : '') + '>' + s.time + '</button>';
+          }).join('') +
+        '</div></div>';
+    }
+
+    /* =================
+     * ШАГ 3: КОНТАКТЫ
+     * ================= */
+    function renderStep3() {
+      const txt = t();
+      const srvName = state.lang === 'kz' ? state.service.name_kz : state.service.name_ru;
+      const specObj = state.specialists.find(function (s) { return s.id === state.specId; });
+      const specLabel = specObj ? specObj.name : txt.anySpec;
+
+      let html = bookingTopHtml(3, txt.confirmData, 'step2') +
+        '<section class="card">' +
+          '<div class="summary-box">' +
+            '<div class="summary-row"><span>' + esc(txt.step1) + '</span><span>' + esc(srvName) + '</span></div>' +
+            '<div class="summary-row"><span>' + esc(txt.roleWord[state.biz.niche] || 'Мастер') + '</span><span>' + esc(specLabel) + '</span></div>' +
+            '<div class="summary-row"><span>' + esc(txt.step2) + '</span><span>' + esc(formatDateHuman(state.date) + ', ' + state.slot) + '</span></div>' +
+            '<div class="summary-row"><span>Цена</span><span style="color:var(--primary)">' + formatPrice(state.service.price_min) + '</span></div>' +
+          '</div>' +
+          '<form id="confirmForm">' +
+            '<div class="field"><label>' + esc(txt.nameLabel) + '</label>' +
+              '<input class="input" id="cName" value="' + esc(state.clientName) + '" placeholder="' + esc(txt.namePh) + '"></div>' +
+            '<div class="field"><label>' + esc(txt.phoneLabel) + '</label>' +
+              '<input class="input" id="cPhone" type="tel" inputmode="tel" value="' + esc(state.phone) + '" placeholder="' + esc(txt.phonePh) + '"></div>' +
+            '<div class="field"><label>' + esc(txt.commentLabel) + '</label>' +
+              '<input class="input" id="cComment" value="' + esc(state.comment) + '" placeholder="' + esc(txt.commentPh) + '"></div>' +
+            (state.formError ? '<div class="banner-err">' + esc(state.formError) + '</div>' : '') +
+            '<button class="btn btn-primary" type="submit"' + (state.saving ? ' disabled' : '') + '>' +
+              esc(state.saving ? txt.saving : txt.submit) +
+            '</button>' +
+          '</form>' +
+        '</section>';
+
+      document.getElementById('app').innerHTML = html;
+      bindLang();
+      bindBack('step2');
+
+      document.getElementById('cName').addEventListener('input', function (e) { state.clientName = e.target.value; });
+      document.getElementById('cPhone').addEventListener('input', function (e) { state.phone = e.target.value; });
+      document.getElementById('cComment').addEventListener('input', function (e) { state.comment = e.target.value; });
+
+      document.getElementById('confirmForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (state.saving) return;
+        const name = state.clientName.trim();
+        const digits = normalizeDigits(state.phone);
+        if (name.length < 2) { state.formError = txt.errName; render(); return; }
+        if (digits.length !== 10 || digits[0] !== '7') { state.formError = txt.errPhone; render(); return; }
+
+        state.saving = true;
+        state.formError = '';
+        render();
+
+        try {
+          const res = await sbFetch('/rest/v1/rpc/create_booking_safe', {
+            method: 'POST',
+            body: JSON.stringify({
+              p_business_id: state.biz.id,
+              p_service_id: state.service.id,
+              p_specialist_id: state.specId === 'ANY' ? null : state.specId,
+              p_date: state.date,
+              p_start_time: state.slot,
+              p_client_name: name,
+              p_client_phone: '+7' + digits,
+              p_comment: state.comment.trim()
+            })
+          });
+          state.saving = false;
+          if (!res || !res.ok) {
+            if (res && res.code === 'SLOT_TAKEN') {
+              state.formError = txt.errTaken;
+              state.slot = '';
+              state.view = 'step2';
+              loadBusySlots(state.date);
+              return;
+            }
+            state.formError = txt.errNet;
+            render();
+            return;
+          }
+          const chosenSpec = state.specialists.find(function (s) { return s.id === res.specialist_id; });
+          state.bookingDone = {
+            serviceName: srvName,
+            roleWord: txt.roleWord[state.biz.niche] || 'Мастер',
+            specName: chosenSpec ? chosenSpec.name : '',
+            date: state.date,
+            time: state.slot,
+            endTime: res.end_time,
+            clientName: name
+          };
+          state.view = 'done';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          state.saving = false;
+          state.formError = txt.errNet;
+          render();
+        }
+      });
+    }
+
+    /* =================
+     * ЭКРАН УСПЕХА
+     * ================= */
+    function renderDone() {
+      const txt = t();
+      const b = state.bookingDone;
+      const waDigits = String(state.biz.whatsapp || '').replace(/\D/g, '');
+      const waUrl = waDigits ? 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(txt.waClient(b)) : '';
+
+      let html = '<section class="card" style="text-align:center;padding:24px 18px;">' +
+        '<div class="success-badge">✓</div>' +
+        '<h2 style="margin:0 0 6px;font-size:22px;">' + esc(txt.doneTitle) + '</h2>' +
+        '<p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">' + esc(txt.doneSub) + '</p>' +
+        '<div class="summary-box" style="text-align:left">' +
+          '<div class="summary-row"><span>' + esc(txt.step1) + '</span><span>' + esc(b.serviceName) + '</span></div>' +
+          '<div class="summary-row"><span>' + esc(b.roleWord) + '</span><span>' + esc(b.specName) + '</span></div>' +
+          '<div class="summary-row"><span>Дата</span><span>' + esc(formatDateHuman(b.date)) + '</span></div>' +
+          '<div class="summary-row"><span>Время</span><span>' + esc(b.time + '–' + b.endTime) + '</span></div>' +
+          '<div class="summary-row"><span>' + esc(txt.address) + '</span><span>' + esc(state.biz.address) + '</span></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:10px">' +
+          (waUrl ? '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">' + esc(txt.sendWa) + '</a>' : '') +
+          '<button class="btn btn-secondary" id="icsBtn">' + esc(txt.addCal) + '</button>' +
+          '<button class="btn btn-secondary" id="homeBtn">' + esc(txt.toHome) + '</button>' +
+        '</div>' +
+      '</section>';
+
+      document.getElementById('app').innerHTML = html;
+      document.getElementById('homeBtn').addEventListener('click', function () {
+        state.view = 'profile';
+        state.slot = '';
+        state.comment = '';
+        render();
+      });
+      document.getElementById('icsBtn').addEventListener('click', function () {
+        downloadIcs(b, state.biz);
+      });
+    }
+
+    /* =================
+     * КАБИНЕТ ВЛАДЕЛЬЦА
+     * ================= */
+    function renderAdminLogin() {
+      const txt = t();
+      document.getElementById('app').innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<h2 style="margin:0">' + esc(txt.adminTitle) + '</h2>' + langToggleHtml(true) +
+        '</div>' +
+        '<section class="card">' +
+          '<form id="pinForm">' +
+            '<div class="field"><label>' + esc(txt.enterPin) + '</label>' +
+              '<input class="input" id="pinInp" type="password" inputmode="numeric" value="' + esc(state.adminPin) + '" placeholder="••••"></div>' +
+            (state.adminErr ? '<div class="banner-err">' + esc(state.adminErr) + '</div>' : '') +
+            '<button class="btn btn-primary" type="submit">' + esc(txt.login) + '</button>' +
+          '</form>' +
+        '</section>';
+      bindLang();
+      document.getElementById('pinForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.adminPin = document.getElementById('pinInp').value.trim();
+        loadAdmin();
+      });
+    }
+
+    async function loadAdmin() {
+      state.adminErr = '';
+      try {
+        const res = await sbFetch('/rest/v1/rpc/admin_get_bookings', {
+          method: 'POST',
+          body: JSON.stringify({ p_slug: state.slug, p_pin: state.adminPin })
+        });
+        if (!res || !res.ok) {
+          state.adminOk = false;
+          state.adminErr = t().wrongPin;
+          sessionStorage.removeItem('kezek_pin');
+          renderAdminLogin();
+          return;
+        }
+        state.adminOk = true;
+        state.adminRows = res.bookings || [];
+        sessionStorage.setItem('kezek_pin', state.adminPin);
+        renderAdminPanel();
+      } catch (e) {
+        state.adminOk = false;
+        state.adminErr = t().errNet;
+        renderAdminLogin();
+      }
+    }
+
+    function renderAdminPanel() {
+      const txt = t();
+      const todayStr = getLocalTodayStr();
+      const rows = state.adminRows;
+      const todayCount = rows.filter(function (r) { return r.booking_date === todayStr && r.status !== 'cancelled'; }).length;
+      const newCount = rows.filter(function (r) { return r.status === 'new'; }).length;
+      const rev = rows.filter(function (r) { return r.status === 'confirmed'; }).reduce(function (sum, r) { return sum + (Number(r.price) || 0); }, 0);
+
+      const shown = rows.filter(function (r) {
+        if (state.adminFilter === 'new') return r.status === 'new';
+        if (state.adminFilter === 'confirmed') return r.status === 'confirmed';
+        return true;
+      });
+
+      let html = '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<div><h2 style="margin:0">' + esc(state.biz ? state.biz.name : '') + '</h2>' +
+        '<div style="font-size:13px;color:var(--text-muted)">' + esc(txt.adminTitle) + '</div></div>' +
+        langToggleHtml(true) +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:8px">' +
+        '<button class="btn btn-secondary btn-sm" id="admRefBtn">' + esc(txt.refresh) + '</button>' +
+        '<button class="btn btn-secondary btn-sm" id="admOutBtn">' + esc(txt.logout) + '</button>' +
+      '</div>' +
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-val">' + todayCount + '</div><div class="kpi-lbl">' + esc(txt.kpiToday) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val">' + newCount + '</div><div class="kpi-lbl">' + esc(txt.kpiNew) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val">' + formatPrice(rev) + '</div><div class="kpi-lbl">' + esc(txt.kpiRev) + '</div></div>' +
+      '</div>' +
+      '<div class="filter-row">' +
+        '<button class="demo-pill ' + (state.adminFilter === 'all' ? 'active' : '') + '" style="color:var(--text);border-color:var(--border);' + (state.adminFilter === 'all' ? 'background:var(--primary);color:#fff;border-color:var(--primary)' : '') + '" data-flt="all">' + esc(txt.fAll) + '</button>' +
+        '<button class="demo-pill ' + (state.adminFilter === 'new' ? 'active' : '') + '" style="color:var(--text);border-color:var(--border);' + (state.adminFilter === 'new' ? 'background:var(--primary);color:#fff;border-color:var(--primary)' : '') + '" data-flt="new">' + esc(txt.fNew) + '</button>' +
+        '<button class="demo-pill ' + (state.adminFilter === 'confirmed' ? 'active' : '') + '" style="color:var(--text);border-color:var(--border);' + (state.adminFilter === 'confirmed' ? 'background:var(--primary);color:#fff;border-color:var(--primary)' : '') + '" data-flt="confirmed">' + esc(txt.fConf) + '</button>' +
+      '</div>';
+
+      if (!shown.length) {
+        html += '<div class="card loader" style="padding:24px">' + esc(txt.emptyBookings) + '</div>';
+      } else {
+        shown.forEach(function (r) {
+          const stLabel = r.status === 'new' ? txt.stNew : (r.status === 'confirmed' ? txt.stConf : txt.stCanc);
+          const phoneDigits = String(r.client_phone || '').replace(/\D/g, '');
+          const waHref = 'https://wa.me/' + phoneDigits;
+          html += '<div class="booking-item ' + r.status + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+              '<strong>' + esc(formatDateHuman(r.booking_date) + ' · ' + r.start_time + '–' + r.end_time) + '</strong>' +
+              '<span class="pill ' + r.status + '">' + esc(stLabel) + '</span>' +
+            '</div>' +
+            '<div style="font-size:14px;margin-bottom:10px">' +
+              '<div><b>' + esc(r.service_name) + '</b> · ' + formatPrice(r.price) + '</div>' +
+              '<div style="color:var(--text-muted)">' + esc(r.specialist_name + ' · ' + r.client_name + ' · ' + r.client_phone) + '</div>' +
+              (r.comment ? '<div style="color:var(--text-muted);font-size:13px">' + esc(r.comment) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
+              (r.status === 'new' ? '<button class="btn btn-ok btn-sm" data-set-st="confirmed" data-id="' + r.id + '">' + esc(txt.btnConfirm) + '</button>' : '') +
+              (r.status !== 'cancelled' ? '<button class="btn btn-danger btn-sm" data-set-st="cancelled" data-id="' + r.id + '">' + esc(txt.btnCancel) + '</button>' : '') +
+              '<a class="btn btn-secondary btn-sm" href="tel:' + esc(r.client_phone) + '">' + esc(txt.call) + '</a>' +
+              '<a class="btn btn-wa btn-sm" href="' + esc(waHref) + '" target="_blank" rel="noopener">WA</a>' +
+            '</div>' +
+          '</div>';
+        });
+      }
+
+      document.getElementById('app').innerHTML = html;
+      bindLang();
+      document.getElementById('admRefBtn').addEventListener('click', loadAdmin);
+      document.getElementById('admOutBtn').addEventListener('click', function () {
+        sessionStorage.removeItem('kezek_pin');
+        state.adminOk = false;
+        state.adminPin = '';
+        renderAdminLogin();
+      });
+      document.querySelectorAll('[data-flt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.adminFilter = btn.getAttribute('data-flt');
+          renderAdminPanel();
+        });
+      });
+      document.querySelectorAll('[data-set-st]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const st = btn.getAttribute('data-set-st');
+          if (st === 'cancelled' && !window.confirm(txt.confirmCancel)) return;
+          await sbFetch('/rest/v1/rpc/admin_set_status', {
+            method: 'POST',
+            body: JSON.stringify({
+              p_slug: state.slug,
+              p_pin: state.adminPin,
+              p_booking_id: btn.getAttribute('data-id'),
+              p_status: st
+            })
+          });
+          loadAdmin();
+        });
+      });
+    }
+
+    /* =================
+     * ПОМОЩНИКИ И ИКОНКИ
+     * ================= */
+    function bookingTopHtml(activeStep, title, backTarget) {
+      const txt = t();
+      return '<div>' +
+        '<div class="booking-header">' +
+          '<button type="button" class="icon-btn" id="topBackBtn">‹</button>' +
+          '<div style="font-weight:800;font-size:17px">' + esc(title) + '</div>' +
+          langToggleHtml(true) +
+        '</div>' +
+        '<div class="stepper" style="margin-top:12px">' +
+          '<div class="step-item ' + (activeStep === 1 ? 'active' : 'done') + '"><div class="step-bar"></div><span>1. ' + esc(txt.step1) + '</span></div>' +
+          '<div class="step-item ' + (activeStep === 2 ? 'active' : (activeStep > 2 ? 'done' : '')) + '"><div class="step-bar"></div><span>2. ' + esc(txt.step2) + '</span></div>' +
+          '<div class="step-item ' + (activeStep === 3 ? 'active' : '') + '"><div class="step-bar"></div><span>3. ' + esc(txt.step3) + '</span></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function langToggleHtml(light) {
+      return '<div class="lang-toggle ' + (light ? 'light' : '') + '">' +
+        '<button type="button" class="lang-btn ' + (state.lang === 'ru' ? 'active' : '') + '" data-lang="ru">RU</button>' +
+        '<button type="button" class="lang-btn ' + (state.lang === 'kz' ? 'active' : '') + '" data-lang="kz">KZ</button>' +
+      '</div>';
+    }
+
+    function poweredHtml() {
+      return '<div class="powered">Онлайн-запись на <b>Kezek</b></div>';
+    }
+
+    function bindLang() {
+      document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.lang = btn.getAttribute('data-lang');
+          render();
+        });
+      });
+    }
+
+    function bindBack(target) {
+      const btn = document.getElementById('topBackBtn');
+      if (btn) btn.addEventListener('click', function () { state.view = target; render(); });
+    }
+
+    function downloadIcs(b, biz) {
+      const ds = b.date.replace(/-/g, '');
+      const ts = b.time.replace(':', '') + '00';
+      const te = b.endTime.replace(':', '') + '00';
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kezek//Booking//RU',
+        'BEGIN:VEVENT',
+        'DTSTART:' + ds + 'T' + ts,
+        'DTEND:' + ds + 'T' + te,
+        'SUMMARY:' + b.serviceName + ' — ' + biz.name,
+        'LOCATION:' + biz.address,
+        'DESCRIPTION:' + b.roleWord + ': ' + b.specName,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'kezek-' + ds + '.ics';
+      a.click();
+    }
+
+    function formatPrice(v) { return Number(v || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+    function formatDateHuman(s) { const p = String(s).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : s; }
+    function getLocalTodayStr() { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function hmToMin(hm) { const p = String(hm).split(':'); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
+    function minToHm(m) { return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+    function normalizeDigits(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 11 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+      return d;
+    }
+    function getInitials(name) { return String(name || '').split(' ').slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase(); }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function iconPhone() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'; }
+    function iconWa() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'; }
+    function iconMap() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'; }
+    function iconIg() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'; }
+    function iconSearch() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'; }
+    function iconChevron() { return '<svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'; }
+
+    loadBusiness(state.slug);
+  </script>
+</body>
+</html>
